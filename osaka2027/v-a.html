@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="大阪行">
+<meta name="theme-color" content="#fdeef2">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<title>2027 大阪旅遊手冊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫暖、清楚、春天的感覺，給 50+ 長輩看的旅遊手冊，大字少字
+   IDEA: 日式「旅のしおり」封面：櫻花季的大阪城
+   PICTURE: 首屏是一幅大阪城與兩側櫻花樹的插畫，花瓣緩緩飄落，下方是登機證
+   COLOUR/TYPE: 櫻粉 #f7c9d4 主色、城郭綠 #2a6b5b 支撐、金 #c9962c 點綴、深櫻 #c9446e 強調；Noto Sans TC
+   LAYOUT: 單欄、日期大字懸掛在左，手機優先，600px 以下堆疊 */
+:root{color-scheme:light dark;--bg:light-dark(#fffafb,#1b1319);--ink:light-dark(#2c1d26,#f7ecf1);--mute:light-dark(#7a6370,#c6adba);--ai:#2a6b5b;--shu:light-dark(#c9446e,#f08aab);--fuji:light-dark(#9a4f7e,#e3a2c8);--line:light-dark(#f1dce3,#3a2a33);--card:light-dark(#fdf1f4,#251920)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:860px;margin:0 auto}
+h2{font-size:30px;line-height:1.1;margin:0 0 18px;font-weight:900;text-wrap:balance}
+.note{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,light-dark(#fdeef2,#22151f) 0%,light-dark(#fad6df,#3a2131) 100%);color:var(--ink);padding-bottom:40px;overflow:hidden}
+.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance;color:light-dark(#3a1f2e,#fff)}
+.hero .sub{color:var(--mute);margin:0 0 8px}
+.hero .kick{color:var(--shu);font-weight:700;margin:0 0 6px}
+.scene{display:block;width:calc(100% + 2*max(5vw,16px));max-width:none;height:auto;margin:6px calc(-1*max(5vw,16px)) 0}
+@media(min-width:900px){.scene{width:100%;margin:6px 0 0}}
+.photo{position:relative;margin:14px 0 0;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#f6c9d5;box-shadow:0 10px 30px rgba(150,50,90,.18)}
+@media(min-width:700px){.photo{aspect-ratio:16/9}}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) brightness(1.03)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,214,226,.0) 55%,rgba(250,214,223,.75) 100%),rgba(255,182,203,.12);mix-blend-mode:normal}
+.photo .fallback{display:none;position:absolute;inset:0;width:100%;height:100%;margin:0}
+.photo.fail img{display:none}.photo.fail .fallback{display:block}
+.photo .drift{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.photo figcaption{position:absolute;right:10px;bottom:34px;z-index:2;font-size:11px;color:#fff;background:rgba(60,20,40,.45);padding:2px 8px;border-radius:99px}
+.photo.fail figcaption{display:none}
+.petal{animation:fall 9s linear infinite}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}100%{transform:translate(-90px,380px) rotate(320deg)}}
+.pass{position:relative;margin-top:-28px;background:#fff;color:#2c1d26;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) 130px;overflow:hidden;box-shadow:0 14px 30px rgba(120,40,70,.22)}
+.pass .main{padding:20px 22px}.pass .stub{background:#c9446e;color:#fff;padding:20px 16px;border-left:2px dashed rgba(255,255,255,.7);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.route{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.route b{font-size:clamp(36px,9vw,48px);line-height:1;font-weight:900;letter-spacing:.02em}
+.route .city{display:block;font-size:13px;color:#7a6370;font-weight:500}
+.route svg{flex:1;height:28px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;font-size:14px}
+.pgrid span{display:block;color:#7a6370;font-size:13px}.pgrid strong{font-size:17px;white-space:nowrap}
+.stub .n{font-size:44px;font-weight:900;line-height:1}.stub small{font-size:13px}
+@media(max-width:600px){.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed rgba(255,255,255,.7);flex-direction:row;gap:14px;align-items:center;justify-content:center;padding:12px}.stub .n{font-size:32px}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,12px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:99px;background:var(--card);min-height:40px;display:flex;align-items:center}
+.nav a:focus-visible{outline:3px solid var(--shu)}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <p class="kick">旅のしおり・六人同行</p>
+  <h1>大阪城下・溫泉慢遊<br>九天八夜</h1>
+  <p class="sub">2027/4/24（六）出發 → 5/2（日）回台・初版行程草案</p>
+  <figure class="photo">
+   <img src="https://images.pexels.com/photos/4058530/pexels-photo-4058530.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="櫻花盛開中的大阪城" onerror="this.parentNode.classList.add('fail')">
+  <svg class="scene fallback" viewBox="0 0 800 360" role="img" aria-label="櫻花樹圍繞的大阪城插畫">
+   <defs>
+    <g id="bl"><circle r="22" fill="#f6b9c9"/><circle cx="18" cy="-8" r="17" fill="#f9cdd8"/><circle cx="-16" cy="6" r="15" fill="#f2a6bb"/><circle cx="6" cy="14" r="13" fill="#fbdbe3"/><circle cx="-4" cy="-14" r="10" fill="#fde8ee"/></g>
+    <ellipse id="pt" rx="5" ry="3" fill="#f7b3c6"/>
+    <linearGradient id="wt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fc3d6"/><stop offset="1" stop-color="#6aa7bf"/></linearGradient>
+   </defs>
+   <circle cx="640" cy="70" r="38" fill="#fff4d9" opacity=".85"/>
+   <path d="M0 250 Q140 205 260 238 T520 228 T800 236 V300 H0z" fill="#e8b7c6" opacity=".55"/>
+   <g transform="translate(400 0)">
+    <path d="M-118 300 L118 300 L98 232 L-98 232z" fill="#a39fa6"/>
+    <path d="M-118 300 L-98 232 L-84 232 L-100 300z" fill="#8a8590"/>
+    <g stroke="#8d8892" stroke-width="2"><path d="M-110 280 H110 M-104 258 H104 M-100 244 H100"/></g>
+    <rect x="-82" y="196" width="164" height="36" fill="#fbfaf7"/><rect x="-82" y="222" width="164" height="10" fill="#e9e4dc"/>
+    <path d="M-104 204 L104 204 L78 182 L-78 182z" fill="#2a6b5b"/><path d="M-104 204 H104" stroke="#c9962c" stroke-width="3"/>
+    <rect x="-62" y="160" width="124" height="22" fill="#fbfaf7"/>
+    <path d="M-82 166 L82 166 L58 146 L-58 146z" fill="#2f7d68"/><path d="M-82 166 H82" stroke="#c9962c" stroke-width="3"/>
+    <path d="M-20 146 L0 128 L20 146z" fill="#2a6b5b" stroke="#c9962c" stroke-width="2"/>
+    <rect x="-48" y="128" width="96" height="18" fill="#fbfaf7"/>
+    <path d="M-64 133 L64 133 L44 114 L-44 114z" fill="#2a6b5b"/><path d="M-64 133 H64" stroke="#c9962c" stroke-width="3"/>
+    <rect x="-36" y="98" width="72" height="16" fill="#fbfaf7"/>
+    <path d="M-50 102 L50 102 L34 86 L-34 86z" fill="#2f7d68"/><path d="M-50 102 H50" stroke="#c9962c" stroke-width="2.5"/>
+    <rect x="-26" y="70" width="52" height="16" fill="#fbfaf7"/>
+    <path d="M-40 74 L40 74 L24 56 L-24 56z" fill="#2a6b5b"/><path d="M-40 74 H40" stroke="#c9962c" stroke-width="2.5"/>
+    <path d="M-24 56 l-5 -12 l8 6z M24 56 l5 -12 l-8 6z" fill="#e2b34a"/>
+    <g fill="#3a2f36"><rect x="-70" y="204" width="10" height="14"/><rect x="-48" y="204" width="10" height="14"/><rect x="-26" y="204" width="10" height="14"/><rect x="16" y="204" width="10" height="14"/><rect x="38" y="204" width="10" height="14"/><rect x="60" y="204" width="10" height="14"/><rect x="-44" y="166" width="9" height="10"/><rect x="-14" y="166" width="9" height="10"/><rect x="6" y="166" width="9" height="10"/><rect x="36" y="166" width="9" height="10"/><rect x="-30" y="133" width="8" height="8"/><rect x="22" y="133" width="8" height="8"/><rect x="-6" y="102" width="12" height="8"/><rect x="-5" y="74" width="10" height="8"/></g>
+   </g>
+   <rect y="300" width="800" height="60" fill="url(#wt)"/>
+   <path d="M0 300 H800" stroke="#b8d9a3" stroke-width="8"/>
+   <g fill="none" stroke="#5a3c34" stroke-linecap="round"><path d="M110 330 C120 270 100 220 70 170 M112 260 C150 230 190 210 230 200 M96 220 C60 200 30 196 0 196" stroke-width="12"/><path d="M690 330 C680 270 700 220 735 170 M688 255 C650 228 610 212 570 205 M704 215 C740 198 770 190 800 192" stroke-width="12"/></g>
+   <g><use href="#bl" x="70" y="160"/><use href="#bl" x="30" y="190"/><use href="#bl" x="110" y="140"/><use href="#bl" x="150" y="190"/><use href="#bl" x="200" y="200"/><use href="#bl" x="240" y="190"/><use href="#bl" x="10" y="150"/><use href="#bl" x="90" y="200"/><use href="#bl" x="180" y="165"/>
+   <use href="#bl" x="735" y="160"/><use href="#bl" x="775" y="185"/><use href="#bl" x="695" y="140"/><use href="#bl" x="650" y="195"/><use href="#bl" x="600" y="205"/><use href="#bl" x="565" y="195"/><use href="#bl" x="790" y="145"/><use href="#bl" x="710" y="200"/><use href="#bl" x="625" y="168"/></g>
+   <g><use class="petal" href="#pt" x="300" y="20"/><use class="petal" href="#pt" x="520" y="0" style="animation-delay:-2s"/><use class="petal" href="#pt" x="420" y="40" style="animation-delay:-4.5s"/><use class="petal" href="#pt" x="610" y="30" style="animation-delay:-6s"/><use class="petal" href="#pt" x="260" y="60" style="animation-delay:-7.5s"/><use class="petal" href="#pt" x="480" y="10" style="animation-delay:-3.2s"/></g>
+  </svg>
+   <svg class="drift" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><ellipse id="pt2" rx="7" ry="4" fill="#ffd3df" opacity=".95"/></defs>
+    <use class="petal" href="#pt2" x="120" y="0"/><use class="petal" href="#pt2" x="300" y="40" style="animation-delay:-2s"/><use class="petal" href="#pt2" x="460" y="10" style="animation-delay:-4s"/><use class="petal" href="#pt2" x="620" y="60" style="animation-delay:-5.5s"/><use class="petal" href="#pt2" x="760" y="20" style="animation-delay:-7s"/><use class="petal" href="#pt2" x="540" y="100" style="animation-delay:-8.2s"/><use class="petal" href="#pt2" x="220" y="120" style="animation-delay:-3.3s"/>
+   </svg>
+   <figcaption>Photo: Satoshi Hirayama / Pexels</figcaption>
+  </figure>
+  <div class="pass" role="img" aria-label="登機證：桃園飛關西，4月24日去，5月2日回，6位旅客">
+   <div class="main">
+    <div class="route">
+     <div><b>TPE</b><span class="city">台北桃園</span></div>
+     <svg viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="14" x2="118" y2="14" stroke="#ecd0d9" stroke-width="2" stroke-dasharray="5 5"/><path d="M52 14 l-6 -8 h4 l9 8 l-9 8 h-4z M58 14 h12" fill="#c9446e" stroke="#c9446e" stroke-width="2"/></svg>
+     <div style="text-align:right"><b>KIX</b><span class="city">大阪關西</span></div>
+    </div>
+    <div class="pgrid">
+     <div><span>去程</span><strong>4/24 六</strong></div>
+     <div><span>回程</span><strong>5/2 日</strong></div>
+     <div><span>住宿</span><strong>東橫INN</strong></div>
+    </div>
+   </div>
+   <div class="stub"><div class="n">6</div><small>位旅客<br>9 天 8 夜</small></div>
+  </div>
+ </div>
+</header>
+<nav class="nav scroll" aria-label="章節">
+ <a href="#days">每日行程</a><a href="#flight">航班</a><a href="#hotel">住宿</a><a href="#people">成員</a><a href="#tips">注意事項</a><a href="#check">出發清單</a>
+</nav>
+
+<style>
+.alert{border-left:6px solid var(--fuji);background:var(--card);padding:16px 18px;border-radius:0 12px 12px 0;margin-bottom:26px}
+.alert b{color:var(--fuji)}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.day .d{font-weight:900;font-size:30px;line-height:1;white-space:nowrap}.day .w{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-top:6px}
+.day h3{margin:0 0 8px;font-size:20px;line-height:1.3}
+.day ul{margin:0;padding-left:1.1em}.day li{margin:3px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;margin:0 6px 8px 0;white-space:nowrap}
+.t-fly{background:#e7ecfb;color:#1d2b57}.t-spa{background:#fde8e4;color:#a62c1b}.t-on{background:#f1e9fb;color:#5e3f8f}.t-shop{background:#e6f4ef;color:#1f6b54}.t-hol{background:#fff2d6;color:#8a5a00}.t-easy{background:#eef0f4;color:#3c4462}
+.walk{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.day{grid-template-columns:1fr;gap:6px}.day .d{font-size:26px}.day .w{display:inline;margin-left:8px}}
+</style>
+<section class="band" id="days">
+ <div class="wrap">
+  <h2>每日行程</h2>
+  <div class="alert"><b>關於櫻花：</b>大阪的櫻花一般在 3 月底到 4 月上旬盛開，4/24 抵達時大多已經謝了。這趟建議改看<b>藤花</b>（4 月下旬到 5 月初最美，宇治平等院、奈良春日大社都有）和新綠。若一定要看櫻花，需把出發日提早到 4 月第一週。</div>
+  <div id="dayList"></div>
+  <p class="note">每天只排 1～2 個主要景點，下午保留回飯店休息的時間；移動以電車直達、巴士或計程車為主（6 人需叫 2 台計程車）。</p>
+ </div>
+</section>
+
+<style>
+.box{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.box h3{margin:0 0 10px;font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+.blank{color:var(--shu);font-weight:700}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:14px}.stack td:empty{display:none}}
+</style>
+<section class="band" id="flight" style="background:var(--card)">
+ <div class="wrap">
+  <h2>航班</h2>
+  <table class="stack">
+   <thead><tr><th>航段</th><th>日期</th><th>航空／班次</th><th>起飛</th><th>抵達</th></tr></thead>
+   <tbody>
+    <tr><td>去程 TPE→KIX</td><td>4/24（六）</td><td class="blank">待訂</td><td class="blank">待訂</td><td class="blank">待訂</td></tr>
+    <tr><td>回程 KIX→TPE</td><td>5/2（日）</td><td class="blank">待訂</td><td class="blank">待訂</td><td class="blank">待訂</td></tr>
+   </tbody>
+  </table>
+  <p class="note">建議：去程選上午出發，下午就能入住；回程選下午或傍晚，最後一天不用趕。4/24 剛好在日本黃金週前，機票相對好訂，但回程 5/2 接近黃金週高峰，宜早訂。長輩若腳力不好，可在訂票時申請機場輪椅協助。<br>這是公開網頁，訂位代號請只在 LINE 群組私下傳，不放在這裡。</p>
+ </div>
+</section>
+
+<section class="band" id="hotel">
+ <div class="wrap">
+  <h2>住宿</h2>
+  <div class="box">
+   <h3>東橫INN（大阪）・7 晚</h3>
+   <table class="stack">
+    <thead><tr><th>項目</th><th>內容</th></tr></thead>
+    <tbody>
+     <tr><td>分店</td><td><span class="blank">待定</span>：建議選難波或梅田一帶，靠地鐵站、到機場和有馬溫泉巴士都方便</td></tr>
+     <tr><td>日期</td><td>4/24～4/27、4/28～5/2（4/27 住溫泉旅館）</td></tr>
+     <tr><td>房型</td><td>雙床房 ×3（六人兩兩一間）</td></tr>
+     <tr><td>特點</td><td>含免費早餐；入住通常 16:00、退房 10:00，可寄放行李</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="box">
+   <h3>溫泉旅館・1 晚（4/27）</h3>
+   <table class="stack">
+    <thead><tr><th>項目</th><th>內容</th></tr></thead>
+    <tbody>
+     <tr><td>地點</td><td>有馬溫泉（建議）：日本三古湯之一，有「金泉」「銀泉」兩種溫泉</td></tr>
+     <tr><td>交通</td><td>大阪梅田搭直達巴士約 1 小時，不用轉車</td></tr>
+     <tr><td>旅館</td><td class="blank">待選</td></tr>
+     <tr><td>房型</td><td>和室含一泊二食（晚餐＋早餐），6 人可訂 1～2 間</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note">住溫泉那晚，東橫INN 可以退房、大件行李寄放，只帶一晚的隨身物品。</p>
+ </div>
+</section>
+
+<style>
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.p{background:var(--card);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:19px;flex:none}
+.p b{font-size:18px}
+</style>
+<section class="band" id="people" style="background:var(--card)">
+ <div class="wrap">
+  <h2>成員（初估 6 人）</h2>
+  <div class="people" id="ppl"></div>
+  <p class="note">房間分配、護照效期、緊急聯絡人之後再補上。</p>
+ </div>
+</section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tip{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tip h3{margin:0 0 6px;font-size:18px;color:var(--shu)}
+.tip p{margin:0;font-size:16px}
+</style>
+<section class="band" id="tips">
+ <div class="wrap">
+  <h2>注意事項</h2>
+  <div class="tips" id="tipList"></div>
+ </div>
+</section>
+
+<style>
+.ck{list-style:none;padding:0;margin:0}
+.ck li{border-bottom:1px solid var(--line)}
+.ck label{display:flex;gap:14px;align-items:center;padding:12px 4px;min-height:48px;cursor:pointer;font-size:17px}
+.ck input{width:24px;height:24px;accent-color:var(--shu);flex:none}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.prog{font-weight:700;color:var(--shu)}
+footer{background:var(--ai);color:#d8ece5;font-size:14px}
+</style>
+<section class="band" id="check" style="background:var(--card)">
+ <div class="wrap">
+  <h2>出發前清單 <span class="prog" id="prog"></span></h2>
+  <ul class="ck" id="ckList"></ul>
+  <p class="note">勾選只記在這支手機／這台電腦上，不會同步給其他人。</p>
+ </div>
+</section>
+<footer class="band"><div class="wrap">初版草案・2026/12/8 製作。航班、住宿確定後再更新。</div></footer>
+
+<script>
+{
+const days=[
+ ["4/24","六","抵達大阪",["t-fly","飛行"],["桃園 → 關西機場","搭南海電鐵或利木津巴士到飯店，check-in 後休息","晚餐：飯店附近輕鬆吃"],"移動日，不排景點"],
+ ["4/25","日","大阪城＋三溫暖",["t-spa","三溫暖"],["大阪城公園：搭園內小火車代步，不必爬天守閣也能拍照","下午回飯店休息","晚上：北ロイヤル三溫暖（店名與地址待確認）"],"步行：少"],
+ ["4/26","一","宇治・平等院藤花",["t-easy","賞花"],["京阪電車到宇治，平等院鳳凰堂＋藤棚","宇治抹茶午餐、甜點","傍晚回大阪"],"步行：中，平路為主"],
+ ["4/27","二","有馬溫泉一泊",["t-on","溫泉"],["梅田搭直達巴士到有馬溫泉（約 1 小時）","泡金泉、銀泉，旅館晚餐","住溫泉旅館"],"步行：少，溫泉街有坡度"],
+ ["4/28","三","Outlet 購物日",["t-shop","購物"],["早上溫泉街散步","計程車到神戶三田 Premium Outlets（約 20 分鐘，待確認）","購物後搭直達巴士回梅田，入住東橫INN"],"平日人較少；可坐著休息"],
+ ["4/29","四","天神橋筋商店街",["t-hol","日本假日"],["日本「昭和之日」，景點人多，排輕鬆行程","大阪天滿宮＋天神橋筋商店街（有屋頂，下雨也行）","下午自由休息"],"步行：可自己控制"],
+ ["4/30","五","奈良・鹿與藤花",["t-easy","台灣補假"],["近鐵到奈良，奈良公園餵鹿","春日大社「砂ずりの藤」（4 月下旬～5 月初）","東大寺可擇一，公園內可搭計程車"],"步行：中"],
+ ["5/1","六","道頓堀＋三溫暖",["t-spa","三溫暖"],["道頓堀、心齋橋：逛街、買伴手禮","搭道頓堀水上觀光船，坐著看街景","晚上：北ロイヤル三溫暖"],"步行：中"],
+ ["5/2","日","回台北",["t-fly","飛行"],["東橫INN 退房（10:00 前）","前往關西機場","關西 → 桃園"],"時間依回程航班調整"]
+];
+document.getElementById('dayList').innerHTML=days.map(d=>`<article class="day"><div><span class="d">${d[0]}</span><span class="w">週${d[1]}</span></div><div><h3>${d[2]}</h3><span class="tag ${d[3][0]}">${d[3][1]}</span><ul>${d[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="walk">${d[5]}</div></div></article>`).join('');
+
+const ppl=[["愛迪","#c9446e"],["老爺","#2a6b5b"],["歐馬","#9a4f7e"],["阿信","#b07a1a"],["多多","#d46a8c"],["菲爾","#3f7d9a"]];
+document.getElementById('ppl').innerHTML=ppl.map(p=>`<div class="p"><span class="av" style="background:${p[1]}">${p[0][0]}</span><b>${p[0]}</b></div>`).join('');
+
+const tips=[
+ ["日期與假日","日本 4/29（昭和之日）放假，5/3～5/5 是黃金週高峰；台灣 5/1 勞動節逢週六，4/30 補假。熱門景點盡量排在平日。"],
+ ["天氣與穿著","4 月底大阪白天約 20°C 上下、早晚涼，帶薄外套；穿好走的鞋，帶折傘。"],
+ ["入境","出發前在 Visit Japan Web 填好入境與海關資料，存好 QR Code。護照效期需涵蓋整個旅程。"],
+ ["交通卡","ICOCA 可加進 iPhone 錢包，地鐵、JR、私鐵、便利商店都能用；Android 或舊手機可在機場買實體卡。"],
+ ["體力安排","每天 1～2 個點，午後回飯店休息。坡道多的地方改搭計程車（每台限 4 人，6 人要 2 台）。"],
+ ["溫泉與三溫暖禮儀","先洗淨身體再入池，毛巾不放進池裡；多數設施不允許刺青入場；有高血壓或心臟問題者泡湯時間要短，起身慢。"],
+ ["藥品","常用藥帶足並放隨身行李，附英文藥名或處方，分裝在原包裝中較好通關。"],
+ ["日本退稅","2026 年 11 月起改為「先付稅、出境再退」：在免稅店付含稅價，出示護照並登記退款方式（如信用卡）。回程在關西機場，先到託運行李前的退稅機器或海關確認，買的東西要能讓海關看到，確認後才把行李託運，退款會依店家方式退回。"],
+ ["網路與現金","買 eSIM 或分享器；部分小店、寺社只收現金，每人備些日幣。"],
+ ["保險","出發前買旅遊平安險＋海外突發疾病險，記下保險公司 24 小時電話。日本急救電話 119、報警 110。"]
+];
+document.getElementById('tipList').innerHTML=tips.map(t=>`<div class="tip"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+
+const items=["訂來回機票（6 人）","訂東橫INN 7 晚（3 間雙床房）","訂有馬溫泉旅館 1 晚","確認北ロイヤル三溫暖店名、地址、營業時間","護照效期檢查","買旅遊保險","填 Visit Japan Web","iPhone 錢包加入 ICOCA","買 eSIM／分享器","換日幣","準備常用藥","日本退稅：購物時出示護照、登記退款信用卡；回程在關西機場「先辦退稅、再託運行李」"];
+const KEY='osaka2027-check';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const ul=document.getElementById('ckList'),prog=document.getElementById('prog');
+ul.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="c${i}" ${st['c'+i]?'checked':''}><span>${t}</span></label></li>`).join('');
+const upd=()=>{prog.textContent=`${Object.values(st).filter(Boolean).length}/${items.length}`};upd();
+ul.addEventListener('change',e=>{st[e.target.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}upd()});
+}
+</script>
+</body>
+</html>
