@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="大阪行">
 <meta name="theme-color" content="#fdeef2">
+<meta name="build" content="2026120811">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
@@ -257,6 +258,18 @@ const ul=document.getElementById('ckList'),prog=document.getElementById('prog');
 ul.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="c${i}" ${st['c'+i]?'checked':''}><span>${t}</span></label></li>`).join('');
 const upd=()=>{prog.textContent=`${Object.values(st).filter(Boolean).length}/${items.length}`};upd();
 ul.addEventListener('change',e=>{st[e.target.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}upd()});
+}
+</script>
+<script>
+/* 版本檢查：GitHub Pages 讓瀏覽器把網頁快取 10 分鐘，這段會向伺服器確認有沒有新版，有就自動換成新版 */
+{
+const cur=document.querySelector('meta[name=build]').content;
+const check=()=>fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
+ const m=t.match(/<meta name="build" content="([^"]+)"/);
+ if(m&&m[1]!==cur)location.replace(location.pathname+'?v='+m[1]+location.hash);
+}).catch(()=>{});
+check();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
 }
 </script>
 </body>
