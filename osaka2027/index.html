@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="大阪行">
-<meta name="theme-color" content="#1d2b57">
+<meta name="theme-color" content="#fdeef2">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 溫暖、清楚，給 50+ 長輩看的旅遊手冊，大字少字
-   IDEA: 日式「旅のしおり」＋登機證票根
-   PICTURE: 首屏是一張 TPE→KIX 的登機證，下方是有大阪城剪影與藤花的小插畫
-   COLOUR/TYPE: 藍 #1d2b57 主色、朱紅 #d9432f 點綴、藤紫 #8463b0 用於花季；Noto Sans TC
+/* VOICE: 溫暖、清楚、春天的感覺，給 50+ 長輩看的旅遊手冊，大字少字
+   IDEA: 日式「旅のしおり」封面：櫻花季的大阪城
+   PICTURE: 首屏是一幅大阪城與兩側櫻花樹的插畫，花瓣緩緩飄落，下方是登機證
+   COLOUR/TYPE: 櫻粉 #f7c9d4 主色、城郭綠 #2a6b5b 支撐、金 #c9962c 點綴、深櫻 #c9446e 強調；Noto Sans TC
    LAYOUT: 單欄、日期大字懸掛在左，手機優先，600px 以下堆疊 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10152a);--ink:light-dark(#1a1f33,#eef0f7);--mute:light-dark(#5b6380,#a7aec6);--ai:#1d2b57;--ai2:light-dark(#1d2b57,#2a3a70);--shu:#d9432f;--fuji:light-dark(#8463b0,#b89ce0);--line:light-dark(#e3e6ef,#2a3150);--card:light-dark(#f5f6fa,#171d36)}
+:root{color-scheme:light dark;--bg:light-dark(#fffafb,#1b1319);--ink:light-dark(#2c1d26,#f7ecf1);--mute:light-dark(#7a6370,#c6adba);--ai:#2a6b5b;--shu:light-dark(#c9446e,#f08aab);--fuji:light-dark(#9a4f7e,#e3a2c8);--line:light-dark(#f1dce3,#3a2a33);--card:light-dark(#fdf1f4,#251920)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
@@ -32,19 +32,23 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px;font-weight:900;text-wrap:bala
 <body>
 
 <style>
-.hero{background:var(--ai);color:#fff;padding-bottom:40px}
-.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance}
-.hero .sub{color:#c9d1ee;margin:0 0 22px}
-.pass{background:#fff;color:#1a1f33;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) 130px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.28)}
-.pass .main{padding:20px 22px}.pass .stub{background:var(--shu);color:#fff;padding:20px 16px;border-left:2px dashed rgba(255,255,255,.7);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.hero{background:linear-gradient(180deg,light-dark(#fdeef2,#22151f) 0%,light-dark(#fad6df,#3a2131) 100%);color:var(--ink);padding-bottom:40px;overflow:hidden}
+.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance;color:light-dark(#3a1f2e,#fff)}
+.hero .sub{color:var(--mute);margin:0 0 8px}
+.hero .kick{color:var(--shu);font-weight:700;margin:0 0 6px}
+.scene{display:block;width:calc(100% + 2*max(5vw,16px));max-width:none;height:auto;margin:6px calc(-1*max(5vw,16px)) 0}
+@media(min-width:900px){.scene{width:100%;margin:6px 0 0}}
+.petal{animation:fall 9s linear infinite}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}100%{transform:translate(-90px,380px) rotate(320deg)}}
+.pass{position:relative;margin-top:-28px;background:#fff;color:#2c1d26;border-radius:18px;display:grid;grid-template-columns:minmax(0,1fr) 130px;overflow:hidden;box-shadow:0 14px 30px rgba(120,40,70,.22)}
+.pass .main{padding:20px 22px}.pass .stub{background:#c9446e;color:#fff;padding:20px 16px;border-left:2px dashed rgba(255,255,255,.7);display:flex;flex-direction:column;justify-content:center;text-align:center}
 .route{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
 .route b{font-size:clamp(36px,9vw,48px);line-height:1;font-weight:900;letter-spacing:.02em}
-.route .city{display:block;font-size:13px;color:#5b6380;font-weight:500}
+.route .city{display:block;font-size:13px;color:#7a6370;font-weight:500}
 .route svg{flex:1;height:28px}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;font-size:14px}
-.pgrid span{display:block;color:#5b6380;font-size:13px}.pgrid strong{font-size:17px;white-space:nowrap}
+.pgrid span{display:block;color:#7a6370;font-size:13px}.pgrid strong{font-size:17px;white-space:nowrap}
 .stub .n{font-size:44px;font-weight:900;line-height:1}.stub small{font-size:13px}
-.scene{display:block;width:100%;height:auto;margin-top:22px}
 @media(max-width:600px){.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed rgba(255,255,255,.7);flex-direction:row;gap:14px;align-items:center;justify-content:center;padding:12px}.stub .n{font-size:32px}}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,12px)}
 .nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:99px;background:var(--card);min-height:40px;display:flex;align-items:center}
@@ -52,14 +56,47 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px;font-weight:900;text-wrap:bala
 </style>
 <header class="hero band">
  <div class="wrap">
-  <p class="sub" style="margin:0 0 6px">旅のしおり・六人同行</p>
-  <h1>大阪溫泉慢遊<br>九天八夜</h1>
+  <p class="kick">旅のしおり・六人同行</p>
+  <h1>大阪城下・溫泉慢遊<br>九天八夜</h1>
   <p class="sub">2027/4/24（六）出發 → 5/2（日）回台・初版行程草案</p>
+  <svg class="scene" viewBox="0 0 800 360" role="img" aria-label="櫻花樹圍繞的大阪城插畫">
+   <defs>
+    <g id="bl"><circle r="22" fill="#f6b9c9"/><circle cx="18" cy="-8" r="17" fill="#f9cdd8"/><circle cx="-16" cy="6" r="15" fill="#f2a6bb"/><circle cx="6" cy="14" r="13" fill="#fbdbe3"/><circle cx="-4" cy="-14" r="10" fill="#fde8ee"/></g>
+    <ellipse id="pt" rx="5" ry="3" fill="#f7b3c6"/>
+    <linearGradient id="wt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fc3d6"/><stop offset="1" stop-color="#6aa7bf"/></linearGradient>
+   </defs>
+   <circle cx="640" cy="70" r="38" fill="#fff4d9" opacity=".85"/>
+   <path d="M0 250 Q140 205 260 238 T520 228 T800 236 V300 H0z" fill="#e8b7c6" opacity=".55"/>
+   <g transform="translate(400 0)">
+    <path d="M-118 300 L118 300 L98 232 L-98 232z" fill="#a39fa6"/>
+    <path d="M-118 300 L-98 232 L-84 232 L-100 300z" fill="#8a8590"/>
+    <g stroke="#8d8892" stroke-width="2"><path d="M-110 280 H110 M-104 258 H104 M-100 244 H100"/></g>
+    <rect x="-82" y="196" width="164" height="36" fill="#fbfaf7"/><rect x="-82" y="222" width="164" height="10" fill="#e9e4dc"/>
+    <path d="M-104 204 L104 204 L78 182 L-78 182z" fill="#2a6b5b"/><path d="M-104 204 H104" stroke="#c9962c" stroke-width="3"/>
+    <rect x="-62" y="160" width="124" height="22" fill="#fbfaf7"/>
+    <path d="M-82 166 L82 166 L58 146 L-58 146z" fill="#2f7d68"/><path d="M-82 166 H82" stroke="#c9962c" stroke-width="3"/>
+    <path d="M-20 146 L0 128 L20 146z" fill="#2a6b5b" stroke="#c9962c" stroke-width="2"/>
+    <rect x="-48" y="128" width="96" height="18" fill="#fbfaf7"/>
+    <path d="M-64 133 L64 133 L44 114 L-44 114z" fill="#2a6b5b"/><path d="M-64 133 H64" stroke="#c9962c" stroke-width="3"/>
+    <rect x="-36" y="98" width="72" height="16" fill="#fbfaf7"/>
+    <path d="M-50 102 L50 102 L34 86 L-34 86z" fill="#2f7d68"/><path d="M-50 102 H50" stroke="#c9962c" stroke-width="2.5"/>
+    <rect x="-26" y="70" width="52" height="16" fill="#fbfaf7"/>
+    <path d="M-40 74 L40 74 L24 56 L-24 56z" fill="#2a6b5b"/><path d="M-40 74 H40" stroke="#c9962c" stroke-width="2.5"/>
+    <path d="M-24 56 l-5 -12 l8 6z M24 56 l5 -12 l-8 6z" fill="#e2b34a"/>
+    <g fill="#3a2f36"><rect x="-70" y="204" width="10" height="14"/><rect x="-48" y="204" width="10" height="14"/><rect x="-26" y="204" width="10" height="14"/><rect x="16" y="204" width="10" height="14"/><rect x="38" y="204" width="10" height="14"/><rect x="60" y="204" width="10" height="14"/><rect x="-44" y="166" width="9" height="10"/><rect x="-14" y="166" width="9" height="10"/><rect x="6" y="166" width="9" height="10"/><rect x="36" y="166" width="9" height="10"/><rect x="-30" y="133" width="8" height="8"/><rect x="22" y="133" width="8" height="8"/><rect x="-6" y="102" width="12" height="8"/><rect x="-5" y="74" width="10" height="8"/></g>
+   </g>
+   <rect y="300" width="800" height="60" fill="url(#wt)"/>
+   <path d="M0 300 H800" stroke="#b8d9a3" stroke-width="8"/>
+   <g fill="none" stroke="#5a3c34" stroke-linecap="round"><path d="M110 330 C120 270 100 220 70 170 M112 260 C150 230 190 210 230 200 M96 220 C60 200 30 196 0 196" stroke-width="12"/><path d="M690 330 C680 270 700 220 735 170 M688 255 C650 228 610 212 570 205 M704 215 C740 198 770 190 800 192" stroke-width="12"/></g>
+   <g><use href="#bl" x="70" y="160"/><use href="#bl" x="30" y="190"/><use href="#bl" x="110" y="140"/><use href="#bl" x="150" y="190"/><use href="#bl" x="200" y="200"/><use href="#bl" x="240" y="190"/><use href="#bl" x="10" y="150"/><use href="#bl" x="90" y="200"/><use href="#bl" x="180" y="165"/>
+   <use href="#bl" x="735" y="160"/><use href="#bl" x="775" y="185"/><use href="#bl" x="695" y="140"/><use href="#bl" x="650" y="195"/><use href="#bl" x="600" y="205"/><use href="#bl" x="565" y="195"/><use href="#bl" x="790" y="145"/><use href="#bl" x="710" y="200"/><use href="#bl" x="625" y="168"/></g>
+   <g><use class="petal" href="#pt" x="300" y="20"/><use class="petal" href="#pt" x="520" y="0" style="animation-delay:-2s"/><use class="petal" href="#pt" x="420" y="40" style="animation-delay:-4.5s"/><use class="petal" href="#pt" x="610" y="30" style="animation-delay:-6s"/><use class="petal" href="#pt" x="260" y="60" style="animation-delay:-7.5s"/><use class="petal" href="#pt" x="480" y="10" style="animation-delay:-3.2s"/></g>
+  </svg>
   <div class="pass" role="img" aria-label="登機證：桃園飛關西，4月24日去，5月2日回，6位旅客">
    <div class="main">
     <div class="route">
      <div><b>TPE</b><span class="city">台北桃園</span></div>
-     <svg viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="14" x2="118" y2="14" stroke="#c9cfe0" stroke-width="2" stroke-dasharray="5 5"/><path d="M52 14 l-6 -8 h4 l9 8 l-9 8 h-4z M58 14 h12" fill="#d9432f" stroke="#d9432f" stroke-width="2"/></svg>
+     <svg viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="14" x2="118" y2="14" stroke="#ecd0d9" stroke-width="2" stroke-dasharray="5 5"/><path d="M52 14 l-6 -8 h4 l9 8 l-9 8 h-4z M58 14 h12" fill="#c9446e" stroke="#c9446e" stroke-width="2"/></svg>
      <div style="text-align:right"><b>KIX</b><span class="city">大阪關西</span></div>
     </div>
     <div class="pgrid">
@@ -70,14 +107,6 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px;font-weight:900;text-wrap:bala
    </div>
    <div class="stub"><div class="n">6</div><small>位旅客<br>9 天 8 夜</small></div>
   </div>
-  <svg class="scene" viewBox="0 0 800 120" aria-hidden="true">
-   <defs><g id="f"><circle r="5" fill="#b89ce0"/><circle cy="9" r="4.4" fill="#9d80cc"/><circle cy="17" r="3.6" fill="#8463b0"/><circle cy="24" r="2.6" fill="#6d4f9a"/></g></defs>
-   <rect y="96" width="800" height="24" fill="#16224a"/>
-   <g fill="#2c3d78"><rect x="70" y="60" width="44" height="36"/><rect x="560" y="40" width="30" height="56"/><rect x="600" y="58" width="50" height="38"/><rect x="660" y="30" width="22" height="66"/><rect x="690" y="66" width="60" height="30"/></g>
-   <g transform="translate(300 0)"><rect x="20" y="76" width="140" height="20" fill="#e9ecf5"/><rect x="40" y="58" width="100" height="18" fill="#f4f5fa"/><path d="M28 76 L90 62 L152 76z M48 58 L90 44 L132 58z M62 44 L90 30 L118 44z" fill="#2f8c74"/><rect x="60" y="62" width="60" height="14" fill="#fff"/><rect x="74" y="34" width="32" height="10" fill="#fff"/><path d="M86 26 l4 -6 l4 6z" fill="#e3b341"/></g>
-   <path d="M0 4 Q200 22 400 8 T800 6" fill="none" stroke="#5a4a7a" stroke-width="3"/>
-   <g><use href="#f" x="40" y="12"/><use href="#f" x="110" y="15"/><use href="#f" x="180" y="17"/><use href="#f" x="250" y="16"/><use href="#f" x="470" y="7"/><use href="#f" x="540" y="6"/><use href="#f" x="620" y="10"/><use href="#f" x="700" y="9"/><use href="#f" x="770" y="6"/></g>
-  </svg>
  </div>
 </header>
 <nav class="nav scroll" aria-label="章節">
@@ -193,7 +222,7 @@ th{font-size:14px;color:var(--mute);font-weight:500}
 .ck input{width:24px;height:24px;accent-color:var(--shu);flex:none}
 .ck input:checked+span{color:var(--mute);text-decoration:line-through}
 .prog{font-weight:700;color:var(--shu)}
-footer{background:var(--ai);color:#c9d1ee;font-size:14px}
+footer{background:var(--ai);color:#d8ece5;font-size:14px}
 </style>
 <section class="band" id="check" style="background:var(--card)">
  <div class="wrap">
@@ -219,7 +248,7 @@ const days=[
 ];
 document.getElementById('dayList').innerHTML=days.map(d=>`<article class="day"><div><span class="d">${d[0]}</span><span class="w">週${d[1]}</span></div><div><h3>${d[2]}</h3><span class="tag ${d[3][0]}">${d[3][1]}</span><ul>${d[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="walk">${d[5]}</div></div></article>`).join('');
 
-const ppl=[["愛迪","#1d2b57"],["老爺","#d9432f"],["歐馬","#8463b0"],["阿信","#2f8c74"],["多多","#b07a1a"],["菲爾","#3c6fb0"]];
+const ppl=[["愛迪","#c9446e"],["老爺","#2a6b5b"],["歐馬","#9a4f7e"],["阿信","#b07a1a"],["多多","#d46a8c"],["菲爾","#3f7d9a"]];
 document.getElementById('ppl').innerHTML=ppl.map(p=>`<div class="p"><span class="av" style="background:${p[1]}">${p[0][0]}</span><b>${p[0]}</b></div>`).join('');
 
 const tips=[
