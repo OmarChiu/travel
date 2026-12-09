@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="大阪行">
 <meta name="theme-color" content="#fdeef2">
-<meta name="build" content="2026120910">
+<meta name="build" content="2026120911">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
@@ -128,6 +128,14 @@ table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--mute);font-weight:500}
 .blank{color:var(--shu);font-weight:700}
+.pick{border:2px solid var(--shu);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.pick h3{margin:2px 0 12px;font-size:24px;line-height:1.2}
+.pick .legs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick .legs div{background:var(--card);border-radius:12px;padding:12px 14px}
+.pick .legs span{display:block;font-size:14px;color:var(--mute)}.pick .legs b{display:block;font-size:24px;white-space:nowrap}.pick .legs small{font-size:13px;color:var(--mute)}
+.pick .price{margin:12px 0 4px}.pick .price b{color:var(--shu);white-space:nowrap}.pick .why{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:420px){.pick .legs{grid-template-columns:1fr}}
+
 .kv thead{display:none}.kv td:first-child{width:5.5em;color:var(--mute);white-space:nowrap}
 .opts td.num{text-align:right;white-space:nowrap}.opts td{white-space:nowrap}.opts td:nth-child(2){white-space:normal}
 @media(max-width:600px){.opts td.num{text-align:start}}
@@ -136,18 +144,27 @@ th{font-size:14px;color:var(--mute);font-weight:500}
 <section class="band" id="flight" style="background:var(--card)">
  <div class="wrap">
   <h2>航班</h2>
-  <h3 style="margin:0 0 8px;font-size:20px">候選航班，請大家選</h3>
+  <div class="pick">
+   <span class="tag t-here">第一首選</span>
+   <h3>長榮航空・早班機</h3>
+   <div class="legs">
+    <div><span>去程 4/24（六）</span><b>08:20 → 12:10</b><small>桃園 → 關西</small></div>
+    <div><span>回程 5/1（六）</span><b>13:10 → 15:05</b><small>關西 → 桃園</small></div>
+   </div>
+   <p class="price">每人來回 <b>NT$17,426</b>・6 人合計 <b>NT$104,556</b></p>
+   <p class="why">中午就到大阪，第一天下午還能休息；回程 10 點退房後直接去機場剛剛好。傳統航空，含託運行李和餐點。</p>
+  </div>
+  <h3 style="margin:24px 0 8px;font-size:20px">備案航班</h3>
   <table class="stack opts">
-   <thead><tr><th>選項</th><th>航空</th><th>去程 4/24（六）</th><th>回程 5/1（六）</th><th>每人來回</th><th>6 人合計</th></tr></thead>
+   <thead><tr><th>備案</th><th>航空</th><th>去程 4/24（六）</th><th>回程 5/1（六）</th><th>每人來回</th><th>6 人合計</th></tr></thead>
    <tbody>
-    <tr><td><b>A 推薦</b></td><td>中華航空</td><td>08:15 → 12:00</td><td>13:10 → 15:05</td><td class="num">NT$16,870</td><td class="num">NT$101,220</td></tr>
-    <tr><td><b>B 推薦</b></td><td>國泰航空</td><td>11:05 → 14:50</td><td>16:15 → 18:15</td><td class="num">NT$16,216</td><td class="num">NT$97,296</td></tr>
-    <tr><td><b>C 省錢</b></td><td>台灣虎航（廉航）</td><td>15:15 → 19:00</td><td>19:50 → 21:45</td><td class="num">NT$10,606</td><td class="num">NT$63,636</td></tr>
-    <tr><td><b>D 長榮</b></td><td>長榮航空</td><td>08:20 → 12:10</td><td>13:10 → 15:05</td><td class="num">NT$17,426</td><td class="num">NT$104,556</td></tr>
-    <tr><td><b>E 長榮</b></td><td>長榮航空</td><td>13:35 → 17:15</td><td>13:10 → 15:05</td><td class="num">NT$17,183</td><td class="num">NT$103,098</td></tr>
+    <tr><td><b>備案 1</b></td><td>中華航空</td><td>08:15 → 12:00</td><td>13:10 → 15:05</td><td class="num">NT$16,870</td><td class="num">NT$101,220</td></tr>
+    <tr><td><b>備案 2</b></td><td>國泰航空</td><td>11:05 → 14:50</td><td>16:15 → 18:15</td><td class="num">NT$16,216</td><td class="num">NT$97,296</td></tr>
+    <tr><td><b>備案 3</b></td><td>長榮航空（午班）</td><td>13:35 → 17:15</td><td>13:10 → 15:05</td><td class="num">NT$17,183</td><td class="num">NT$103,098</td></tr>
+    <tr><td><b>備案 4</b></td><td>台灣虎航（廉航）</td><td>15:15 → 19:00</td><td>19:50 → 21:45</td><td class="num">NT$10,606</td><td class="num">NT$63,636</td></tr>
    </tbody>
   </table>
-  <p class="note">2026/12/9 在 Google 航班查到的經濟艙價格，每人來回含稅，全部直飛桃園 ⇄ 關西，時間都是當地時間。票價隨時會變，以訂票當下為準。虎航是廉價航空，託運行李、選位要另外付費。Google 的價格分析建議 12/30～3/30 之間訂比較划算。</p>
+  <p class="note">2026/12/9 在 Google 航班查到的經濟艙價格，每人來回含稅，全部直飛桃園 ⇄ 關西，時間都是當地時間。票價隨時會變，以訂票當下為準。虎航是廉價航空，託運行李、選位要另外付費。建議 1～2 月之間訂好，訂之前確認六人都能成行，並看清楚改期／退票規定。</p>
   <h3 style="margin:22px 0 8px;font-size:20px">確定的航班</h3>
   <table class="stack">
    <thead><tr><th>航段</th><th>日期</th><th>航空／班次</th><th>起飛</th><th>抵達</th></tr></thead>
@@ -304,7 +321,7 @@ const onsen=[
 document.getElementById('onsenList').innerHTML=onsen.map(o=>`<li class="on"><div class="rk">${o[0]}<small>名</small></div><h3>${o[1]}<span>${o[2]}</span></h3><div class="tags">${o[3].map(t=>{const[c,l]=t.split('|');return `<span class="tag ${c}">${l}</span>`}).join('')}</div><p>${o[4]}</p><div class="go">最方便從 <b>${o[5]}</b> 出發：${o[6]}</div></li>`).join('');
 
 document.querySelectorAll('table.stack').forEach(t=>{const hd=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{if(!c.dataset.l)c.dataset.l=hd[i]||''}))});
-const items=["訂來回機票（6 人）","訂東橫INN 6 晚（3 間雙床房）","訂有馬溫泉旅館 1 晚","確認北ロイヤル三溫暖店名、地址、營業時間","護照效期檢查","買旅遊保險","填 Visit Japan Web","iPhone 錢包加入 ICOCA","買 eSIM／分享器","換日幣","準備常用藥","日本退稅：購物時出示護照、登記退款信用卡；回程在關西機場「先辦退稅、再託運行李」"];
+const items=["訂來回機票（6 人，首選長榮早班機）","訂東橫INN 6 晚（3 間雙床房）","訂有馬溫泉旅館 1 晚","確認北ロイヤル三溫暖店名、地址、營業時間","護照效期檢查","買旅遊保險","填 Visit Japan Web","iPhone 錢包加入 ICOCA","買 eSIM／分享器","換日幣","準備常用藥","日本退稅：購物時出示護照、登記退款信用卡；回程在關西機場「先辦退稅、再託運行李」"];
 const KEY='osaka2027-check';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const ul=document.getElementById('ckList'),prog=document.getElementById('prog');
 ul.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="c${i}" ${st['c'+i]?'checked':''}><span>${t}</span></label></li>`).join('');
