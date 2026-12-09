@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="大阪行">
 <meta name="theme-color" content="#fdeef2">
-<meta name="build" content="2026120811">
+<meta name="build" content="2026120908">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/png" href="icon.png">
@@ -97,7 +97,7 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px;font-weight:900;text-wrap:bala
  <span class="credit">Photo: Satoshi Hirayama / Pexels</span>
 </header>
 <nav class="nav scroll" aria-label="章節">
- <a href="#days">每日行程</a><a href="#flight">航班</a><a href="#hotel">住宿</a><a href="#people">成員</a><a href="#tips">注意事項</a><a href="#check">出發清單</a>
+ <a href="#days">每日行程</a><a href="#flight">航班</a><a href="#hotel">住宿</a><a href="#people">成員</a><a href="#onsen">名湯介紹</a><a href="#tips">注意事項</a><a href="#check">出發清單</a>
 </nav>
 
 <style>
@@ -190,6 +190,33 @@ th{font-size:14px;color:var(--mute);font-weight:500}
 </section>
 
 <style>
+.onsen-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:22px}
+.oi{border-radius:14px;padding:16px 18px;background:var(--card)}
+.oi b{display:block;font-size:19px;margin-bottom:4px}
+.oi p{margin:0;font-size:15px}
+.ol{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.on{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px}
+.on .rk{grid-row:span 4;width:56px;height:56px;border-radius:50%;background:var(--shu);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;line-height:1}
+.on .rk small{display:block;font-size:11px;font-weight:500}
+.on h3{margin:0;font-size:21px;line-height:1.3}.on h3 span{font-size:14px;color:var(--mute);font-weight:500;margin-left:6px}
+.on .tags{display:flex;flex-wrap:wrap;gap:6px}
+.t-ko{background:#fde4ea;color:#9d2c52}.t-mei{background:#e3f1ec;color:#1f5e4f}.t-here{background:#fff2d6;color:#8a5a00}
+.on p{margin:0;font-size:16px}.on .go{font-size:15px;color:var(--mute)}.on .go b{color:var(--ink)}
+@media(max-width:600px){.on{grid-template-columns:1fr}.on .rk{grid-row:auto;width:auto;height:auto;border-radius:99px;padding:3px 12px;justify-self:start;font-size:16px;display:flex;gap:6px;align-items:baseline}.on .rk small{display:inline}}
+</style>
+<section class="band" id="onsen">
+ <div class="wrap">
+  <h2>三古湯與三名泉</h2>
+  <div class="onsen-intro">
+   <div class="oi"><b>日本三古湯</b><p>比的是「歷史最久」，在《日本書紀》等古書中就有記載：<strong>有馬、道後、白濱</strong>（也有說法把白濱換成伊豆山）。</p></div>
+   <div class="oi"><b>日本三名泉</b><p>比的是「泉質與名聲」，由室町與江戶時代的學者選出：<strong>草津、有馬、下呂</strong>。</p></div>
+  </div>
+  <ol class="ol" id="onsenList"></ol>
+  <p class="note">排名：第 39 回「にっぽんの温泉 100 選」（觀光經濟新聞社，旅行業者票選）。白濱排第 38 名（同名次）。交通時間為大約值，出發前請再查。</p>
+ </div>
+</section>
+
+<style>
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .tip{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .tip h3{margin:0 0 6px;font-size:18px;color:var(--shu)}
@@ -251,6 +278,15 @@ const tips=[
  ["保險","出發前買旅遊平安險＋海外突發疾病險，記下保險公司 24 小時電話。日本急救電話 119、報警 110。"]
 ];
 document.getElementById('tipList').innerHTML=tips.map(t=>`<div class="tip"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+
+const onsen=[
+ [1,"草津溫泉","群馬縣",["t-mei|三名泉"],"自然湧出量日本第一，旅館多能「源泉掛流」。溫泉街中央的「湯畑」和湯もみ表演是招牌；酸性強，泡完全身暖。","東京","JR 特急＋巴士約 3 小時，或新宿直達巴士約 4 小時"],
+ [2,"下呂溫泉","岐阜縣",["t-mei|三名泉"],"水質滑順，號稱「美人湯」；溫泉街小而好逛，河邊有免費足湯。","名古屋","JR 特急「ひだ」約 1.5 小時直達"],
+ [3,"道後溫泉","愛媛縣",["t-ko|三古湯"],"木造的「道後溫泉本館」是國家重要文化財，百年以上歷史；溫泉街就在松山市區旁。","松山","市區搭路面電車約 20 分鐘；大阪飛松山約 1 小時"],
+ [6,"有馬溫泉","兵庫縣",["t-ko|三古湯","t-mei|三名泉","t-here|本次行程 4/27"],"唯一同時入選兩份名單。茶褐色、含鐵質鹽分的「金泉」和無色透明的「銀泉」兩種泉質；豐臣秀吉愛用的溫泉。","大阪／神戶","梅田搭直達巴士約 1 小時"],
+ [38,"白濱溫泉","和歌山縣",["t-ko|三古湯"],"海邊溫泉，邊泡湯邊看太平洋；白沙灘、千疊敷海岸，附近冒險大世界有大貓熊。","大阪","新大阪搭 JR 特急「くろしお」約 2.5 小時"]
+];
+document.getElementById('onsenList').innerHTML=onsen.map(o=>`<li class="on"><div class="rk">${o[0]}<small>名</small></div><h3>${o[1]}<span>${o[2]}</span></h3><div class="tags">${o[3].map(t=>{const[c,l]=t.split('|');return `<span class="tag ${c}">${l}</span>`}).join('')}</div><p>${o[4]}</p><div class="go">最方便從 <b>${o[5]}</b> 出發：${o[6]}</div></li>`).join('');
 
 const items=["訂來回機票（6 人）","訂東橫INN 7 晚（3 間雙床房）","訂有馬溫泉旅館 1 晚","確認北ロイヤル三溫暖店名、地址、營業時間","護照效期檢查","買旅遊保險","填 Visit Japan Web","iPhone 錢包加入 ICOCA","買 eSIM／分享器","換日幣","準備常用藥","日本退稅：購物時出示護照、登記退款信用卡；回程在關西機場「先辦退稅、再託運行李」"];
 const KEY='osaka2027-check';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
