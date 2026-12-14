@@ -4,6 +4,7 @@ Personal Repository for Travel Plan
 | 旅程 | 網頁 |
 |---|---|
 | 2026 普吉島・絲米蘭潛水團（12/23–12/29，1 人） | https://omarchiu.github.io/travel/phuket-similan-2026/ |
+| 2027 宿霧・薄荷島潛水團（3/25–3/30，6 天 5 夜） | https://omarchiu.github.io/travel/cebu-bohol-2027/ |
 | 2027 大阪（4/24–5/2，2 人 5/1 回） | https://omarchiu.github.io/travel/osaka2027/ |
 
 ### 大阪 2027 封面備存版本
