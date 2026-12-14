@@ -44,6 +44,9 @@
   .check li::before{content:"☐ ";color:var(--sea);font-weight:800}
   .note{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
   .warn{background:#fff0ec;border:1px solid #f2b8a6;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
+  .backup{background:#f7f9fa;border:1px dashed #9fb3ba}
+  .backup h2{color:#5b7280;border-left-color:#9fb3ba}
+  .backup-note{background:#eef3f4;border:1px solid #c8d8dc;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
   footer{font-size:13px;color:var(--muted);text-align:center;padding:26px 18px 40px}
   a{color:var(--sea)}
   @media(max-width:560px){.date{flex-basis:76px}.time{font-size:17px}section{padding:20px 16px}}
@@ -53,7 +56,8 @@
 <div class="hero">
   <div class="kicker">CEBU × BOHOL</div>
   <h1>🤿 宿霧・薄荷島潛水團</h1>
-  <p>2027 年 3 月 25 日（四）出發 → 3 月 30 日（二）回台灣<br>6 天 5 夜・潛水 4 天 12 潛・台灣＋馬來西亞＋新加坡三組會合</p>
+  <p>2027 年 3 月 25 日（四）出發 → 3 月 30 日（二）回台灣<br>6 天 5 夜・潛水 4 天 12 潛・<b>歐馬・台灣組｜星宇航空直飛</b></p>
+  <p style="font-size:14px;opacity:.85;margin-top:8px">馬來西亞組與新加坡組的航班資料已移到頁面下方「備用／其他組別參考（Backup）」，僅供參考。</p>
   <div class="countdown" id="countdown">
     <div><b id="cd-d">–</b><span>天後出發</span></div>
     <div><b>3/25</b><span>週四 06:55 起飛</span></div>
@@ -65,11 +69,10 @@
 <div class="wrap">
 
 <section>
-  <h2>✈️ 航班 <span class="tag ok">機票已買好</span></h2>
-  <p>三組人馬從三個城市出發，都飛宿霧麥克坦機場（CEB）。<b>台灣、菲律賓、馬來西亞、新加坡都是 UTC+8，沒有時差</b>，下面時間都是當地時間，飛行時間與起降時間已對過、對得上。</p>
-  <div class="warn">⏰ <b>集合時間差，請先記好：</b>馬來西亞組與新加坡組 <b>3/24（週三）就先到宿霧</b>（分別 13:55、14:50 抵達），台灣組 <b>3/25（週四）09:50</b> 才到，晚了將近一天。回程 3/30（週二）三組起飛時間也差很多：馬來西亞組 14:30、新加坡組 15:40（或 3/31）、台灣組 20:05。3/24 晚上馬來西亞／新加坡組住哪、3/30 白天怎麼分開走，都還待確認（見文末待確認區）。</div>
+  <h2>✈️ 我的航班｜台灣組 <span class="tag ok">機票已買好</span></h2>
+  <p><b>本頁以歐馬所在的台灣組為主。</b>星宇航空直飛宿霧麥克坦機場（CEB）。<b>台灣與菲律賓都是 UTC+8，沒有時差</b>，下面時間都是當地時間，飛行時間與起降時間已對過、對得上。</p>
 
-  <h3>🇹🇼 台灣組｜星宇航空 STARLUX <span class="tag ok">已確認・訂位代號 D2AW96</span></h3>
+  <h3>🇹🇼 歐馬・台灣組｜星宇航空 STARLUX <span class="tag ok">已確認・訂位代號 D2AW96</span></h3>
   <p>2026 年 11 月 7 日訂位，旅客 MR JUI HSING CHIU，經濟艙，Airbus A321neo。信用卡支付 <b>TWD 8,441</b>（Apple Pay）。桃園 T2 → 宿霧 T2，去程與回程皆直飛。起飛前 48 小時開放網路報到。</p>
   <table>
     <tr><th>航班</th><th>起飛</th><th>抵達</th><th>飛行時間</th></tr>
@@ -88,55 +91,18 @@
   </table>
   <p class="small">去程建議 3/25 早上 04:55 前到桃園機場（起飛前 2 小時）。資料來源：星宇航空訂位完成信與電子機票收據（2026-11-07）。</p>
 
-  <h3>🇲🇾 馬來西亞組｜Firefly 螢火蟲航空 <span class="tag wait">訂位代號／票價待確認</span></h3>
-  <p>航班時間由歐馬提供，訂位代號與票價在信箱裡沒找到，請補上。</p>
-  <table>
-    <tr><th>航班</th><th>起飛</th><th>抵達</th><th>飛行時間</th></tr>
-    <tr>
-      <td><span class="flight-no">FY3692</span><br><span class="small">3/24（週三）</span></td>
-      <td><span class="time">09:50</span><br><span class="small">吉隆坡 KUL</span></td>
-      <td><span class="time">13:55</span><br><span class="small">宿霧 CEB</span></td>
-      <td>4 小時 05 分</td>
-    </tr>
-    <tr>
-      <td><span class="flight-no">FY3693</span><br><span class="small">3/30（週二）</span></td>
-      <td><span class="time">14:30</span><br><span class="small">宿霧 CEB</span></td>
-      <td><span class="time">18:10</span><br><span class="small">吉隆坡 KUL</span></td>
-      <td>3 小時 40 分</td>
-    </tr>
-  </table>
-
-  <h3>🇸🇬 新加坡組｜Singapore Airlines 新加坡航空 <span class="tag wait">訂位代號／票價待確認・回程日期未定</span></h3>
-  <p>航班時間由歐馬提供，訂位代號與票價在信箱裡沒找到，請補上。</p>
-  <div class="warn">❓ <b>回程日期待確認：3/30 或 3/31，兩個選項都是同一班 SQ901（15:40 → 19:25）。</b>這頁不擅自選一個，等歐馬確認後再更新。如果是 3/31 回，就比大家多留一晚，住宿與 3/30 晚上的安排也要另外確認。</div>
-  <table>
-    <tr><th>航班</th><th>起飛</th><th>抵達</th><th>飛行時間</th></tr>
-    <tr>
-      <td><span class="flight-no">SQ900</span><br><span class="small">3/24（週三）</span></td>
-      <td><span class="time">11:05</span><br><span class="small">新加坡 SIN</span></td>
-      <td><span class="time">14:50</span><br><span class="small">宿霧 CEB</span></td>
-      <td>3 小時 45 分</td>
-    </tr>
-    <tr>
-      <td><span class="flight-no">SQ901</span><span class="tag wait">3/30 或 3/31</span><br><span class="small">回程日期待確認</span></td>
-      <td><span class="time">15:40</span><br><span class="small">宿霧 CEB</span></td>
-      <td><span class="time">19:25</span><br><span class="small">新加坡 SIN</span></td>
-      <td>3 小時 40 分</td>
-    </tr>
-  </table>
 </section>
 
 <section>
   <h2>🗓️ 每日行程 <span class="tag wait">潛水細節待確認</span></h2>
   <p>大架構來自歐馬行事曆上的「薄荷島潛水旅行」（2026-10-19 建立）：<b>6 天 5 夜，潛 4 天、共 12 潛</b>，也可以少一天或多一天去看眼鏡猴。每天的潛點、集合時間、船班，都還沒拿到潛水團的通知，拿到後補進來。</p>
-  <div class="day"><div class="date"><b>3/24</b><span>週三</span></div><div><b>馬來西亞組、新加坡組先到宿霧</b><br>FY3692 13:55、SQ900 14:50 抵達宿霧。當晚住宿待確認（宿霧市區？還是直接去薄荷島？）。台灣組還在台灣，明天早上才飛。</div></div>
-  <div class="day"><div class="date"><b>3/25</b><span>週四</span></div><div><b>台灣組抵達・三組會合日</b><br>JX781 09:50 抵達宿霧。會合後前往薄荷島（見下方交通）。宿霧機場到碼頭約 40 分鐘車程，市區容易塞車，要預留時間。台灣組當天趕得上 10:40 或 11:40 的船班嗎？要看入境與車程，待確認。</div></div>
+  <div class="day"><div class="date"><b>3/24</b><span>週三</span></div><div><b>出發前一天・歐馬還在台灣</b><br>台灣組 3/25 早上才飛。馬來西亞組、新加坡組 3/24 先到宿霧（航班與當晚住宿見下方備用區），與台灣組的行程無關。</div></div>
+  <div class="day"><div class="date"><b>3/25</b><span>週四</span></div><div><b>台灣組抵達・前往薄荷島</b><br>JX781 09:50 抵達宿霧。抵達後前往薄荷島（見下方交通）。宿霧機場到碼頭約 40 分鐘車程，市區容易塞車，要預留時間。台灣組當天趕得上 10:40 或 11:40 的船班嗎？要看入境與車程，待確認。</div></div>
   <div class="day"><div class="date"><b>3/26</b><span>週五</span></div><div><b>潛水 Day 1</b><span class="tag wait">待確認</span><br>潛點、集合時間地點、船家，等潛水團通知。</div></div>
   <div class="day"><div class="date"><b>3/27</b><span>週六</span></div><div><b>潛水 Day 2</b><span class="tag wait">待確認</span><br>Balicasag 巴里卡薩島是重點，名額有限要提早預約（見潛水區）。</div></div>
   <div class="day"><div class="date"><b>3/28</b><span>週日</span></div><div><b>潛水 Day 3</b><span class="tag wait">待確認</span></div></div>
   <div class="day"><div class="date"><b>3/29</b><span>週一</span></div><div><b>潛水 Day 4（12 潛的最後一天）／眼鏡猴陸上行程</b><span class="tag wait">待確認</span><br>行事曆寫「或是少一天或是多一天去看眼鏡猴」——第 4 天潛水、還是改去看眼鏡猴與巧克力山，要跟團員確認。</div></div>
-  <div class="day"><div class="date"><b>3/30</b><span>週二</span></div><div><b>回程日・三組分開回家</b><br>⚠️ <b>當天要從薄荷島搭船回宿霧趕飛機，船班要算好：</b>塔比拉蘭回宿霧的 OceanJet 末班船是 17:40，約 2 小時航程，趕不上任何一班回程飛機（馬來西亞組 14:30、新加坡組 15:40、台灣組 20:05）。回程當天務必搭早班船回宿霧，建議搭 06:00–10:40 之間的船，留足機場報到時間。實際搭哪班船、幾點從飯店出發，待確認。</div></div>
-  <div class="day"><div class="date"><b>3/31</b><span>週三</span></div><div><b>新加坡組可能多留一天</b><span class="tag wait">待確認</span><br>如果新加坡組選 3/31 的 SQ901 回程，3/30 晚上住宿與行程另計。</div></div>
+  <div class="day"><div class="date"><b>3/30</b><span>週二</span></div><div><b>回程日・台灣組回家</b><br>⚠️ <b>當天要從薄荷島搭船回宿霧趕飛機，船班要算好：</b>塔比拉蘭回宿霧的 OceanJet 末班船是 17:40，約 2 小時航程，約 19:40 才到宿霧，趕不上 20:05 起飛的 JX784（報到、安檢時間不夠）。回程當天務必搭早班船回宿霧，建議搭 06:00–10:40 之間的船，留足機場報到時間。實際搭哪班船、幾點從飯店出發，待確認。</div></div>
 </section>
 
 <section>
@@ -180,7 +146,7 @@
     <div class="box"><b>台灣護照免簽 14 天</b><br>2025-07-01 起試辦，<b>已延長至 2027-06-30</b>，限觀光、不能延期、不能在當地改辦其他簽證。這趟 6 天，綽綽有餘。</div>
     <div class="box"><b>eTravel 電子入境登記</b><br>所有入境旅客都要填，<b>抵達前 72 小時內</b>到官方網站免費填寫：<a href="https://etravel.gov.ph">etravel.gov.ph</a>，或用 eGovPH App。官方完全免費，收費的都是假網站。</div>
     <div class="box"><b>護照效期 6 個月以上</b><br>以「預定停留期結束後」還有 6 個月為準，出發前先檢查；另備妥回程機票、住宿證明與財力證明，移民官可能抽查。</div>
-    <div class="box"><b>非台灣護照的團員請注意</b><br>馬來西亞組、新加坡組團員的入境規定依各自護照而定，請自行確認免簽天數與 eTravel 規定，不要直接套用台灣護照的條件。</div>
+    <div class="box"><b>其他組別（見下方備用區）團員請注意</b><br>馬來西亞組、新加坡組團員的入境規定依各自護照而定，請自行確認免簽天數與 eTravel 規定，不要直接套用台灣護照的條件。</div>
   </div>
   <p class="small">入境規定可能變動，出發前兩週請再確認外交部領事事務局與 MECO 的最新公告。</p>
 </section>
@@ -205,14 +171,13 @@
     <li>檢查護照效期（停留期結束後還要 6 個月以上）</li>
     <li>出發前 72 小時內填好 eTravel，QR Code 截圖存手機</li>
     <li>台灣組：3/25 起飛前 48 小時星宇網路報到（JX781 06:55 起飛，建議 04:55 前到桃園機場）</li>
-    <li>確認新加坡組回程是 3/30 還是 3/31（SQ901）</li>
     <li>確認潛水團：潛水店／船名、每天集合時間地點、房型與團費、是否已付</li>
-    <li>確認住宿：3/24 馬來西亞／新加坡組住哪、3/25–3/29 薄荷島住哪、3/30 晚上（新加坡組若多留一天）住哪</li>
+    <li>確認住宿：3/25–3/29 薄荷島住哪（台灣組）</li>
     <li>訂好宿霧 ↔ 塔比拉蘭的 OceanJet 船票（去程與 3/30 回程早班船）</li>
     <li>換好少量披索應急＋美金大鈔；確認信用卡海外交易與 ATM 提款功能</li>
     <li>潛水證、潛水日誌、3mm 防寒衣、面鏡／呼吸管、潛水電腦錶（若自備）</li>
     <li>投保旅遊平安險＋潛水險；準備防曬、暈船藥、常備藥</li>
-    <li>確認三組團員名單與人數、聯絡方式、集合地點</li>
+    <li>確認台灣組團員名單與人數、聯絡方式、集合地點（其他組別見下方備用區）</li>
   </ul>
 </section>
 
@@ -220,22 +185,65 @@
   <h2>❓ 待確認區</h2>
   <p>以下在 Gmail 與 Google 行事曆裡都找不到，等歐馬補充後更新：</p>
   <ol>
-    <li><b>新加坡組回程日期：3/30 或 3/31（SQ901，15:40 → 19:25）</b>——兩個選項時間相同，只差日期。</li>
-    <li><b>馬來西亞組、新加坡組的訂位代碼與票價</b>——信箱裡沒有 Firefly／新航的確認信。</li>
-    <li><b>團員人數與名單</b>——三組各有幾人、都是誰，目前只有歐馬一人（台灣組星宇機票）的資料。</li>
     <li><b>潛水團細節</b>——潛水店／船名、每天集合時間地點、12 潛的潛點安排、房型；行事曆的團費（約 ₱22,500 起，約 NT$11,635，不含交通與吃飯）是否仍為最新報價、是否已付。</li>
-    <li><b>住宿</b>——3/24 馬來西亞／新加坡組在宿霧住哪；3/25–3/29 薄荷島住哪間飯店／度假村；新加坡組若 3/31 回，3/30 晚上住哪。</li>
-    <li><b>3/30 回程當天的船班</b>——從薄荷島搭幾點的船回宿霧，才能趕上各自的飛機（馬來西亞組 14:30、新加坡組 15:40、台灣組 20:05）。</li>
+    <li><b>台灣組團員人數與名單</b>——台灣組有幾人、都是誰，目前只有歐馬一人（台灣組星宇機票）的資料。</li>
+    <li><b>住宿</b>——3/25–3/29 薄荷島住哪間飯店／度假村（台灣組）。</li>
+    <li><b>3/30 回程當天的船班</b>——從薄荷島搭幾點的船回宿霧，才能趕上 20:05 的 JX784。</li>
     <li><b>3/25 台灣組抵達後的銜接</b>——09:50 落地後趕 10:40 或 11:40 的船，還是先在宿霧停留、隔天再過去。</li>
     <li><b>眼鏡猴行程</b>——3/29 潛水還是改去看眼鏡猴、巧克力山，少一天或多一天怎麼排。</li>
   </ol>
+  <p class="small">馬來西亞組、新加坡組的訂位代碼、票價與新加坡組回程日期（3/30 或 3/31）等未定事項，收在下方備用區，不屬於歐馬（台灣組）的行程。</p>
   <div class="note">💬 歐馬把潛水團的通知、飯店確認信或團員名單傳給小馬哥，我就幫你補進網頁。</div>
 </section>
 
+
+<section class="backup">
+  <h2>📦 備用／其他組別參考（Backup）</h2>
+  <div class="backup-note">⚠️ <b>以下不是歐馬（台灣組）的行程，僅供參考、備用。</b>馬來西亞組與新加坡組的航班時間、飛行時間等資訊原樣保留在這裡，不再放在主行程、主航班表與集合提醒的主位。</div>
+  <div class="warn">⏰ <b>集合時間差（備用組參考）：</b>馬來西亞組與新加坡組 <b>3/24（週三）就先到宿霧</b>（分別 13:55、14:50 抵達），台灣組 <b>3/25（週四）09:50</b> 才到，晚了將近一天。回程 3/30（週二）三組起飛時間也差很多：馬來西亞組 14:30、新加坡組 15:40（或 3/31）、台灣組 20:05。3/24 晚上馬來西亞／新加坡組住哪、3/30 白天怎麼分開走，都還待確認。</div>
+
+  <h3>🇲🇾 馬來西亞組｜Firefly 螢火蟲航空 <span class="tag wait">訂位代號／票價待確認</span></h3>
+  <p>航班時間由歐馬提供，訂位代號與票價在信箱裡沒找到，請補上。</p>
+  <table>
+    <tr><th>航班</th><th>起飛</th><th>抵達</th><th>飛行時間</th></tr>
+    <tr>
+      <td><span class="flight-no">FY3692</span><br><span class="small">3/24（週三）</span></td>
+      <td><span class="time">09:50</span><br><span class="small">吉隆坡 KUL</span></td>
+      <td><span class="time">13:55</span><br><span class="small">宿霧 CEB</span></td>
+      <td>4 小時 05 分</td>
+    </tr>
+    <tr>
+      <td><span class="flight-no">FY3693</span><br><span class="small">3/30（週二）</span></td>
+      <td><span class="time">14:30</span><br><span class="small">宿霧 CEB</span></td>
+      <td><span class="time">18:10</span><br><span class="small">吉隆坡 KUL</span></td>
+      <td>3 小時 40 分</td>
+    </tr>
+  </table>
+
+  <h3>🇸🇬 新加坡組｜Singapore Airlines 新加坡航空 <span class="tag wait">訂位代號／票價待確認・回程日期未定</span></h3>
+  <p>航班時間由歐馬提供，訂位代號與票價在信箱裡沒找到，請補上。</p>
+  <div class="warn">❓ <b>回程日期待確認：3/30 或 3/31，兩個選項都是同一班 SQ901（15:40 → 19:25）。</b>這頁不擅自選一個，等歐馬確認後再更新。如果是 3/31 回，就比大家多留一晚，住宿與 3/30 晚上的安排也要另外確認。</div>
+  <table>
+    <tr><th>航班</th><th>起飛</th><th>抵達</th><th>飛行時間</th></tr>
+    <tr>
+      <td><span class="flight-no">SQ900</span><br><span class="small">3/24（週三）</span></td>
+      <td><span class="time">11:05</span><br><span class="small">新加坡 SIN</span></td>
+      <td><span class="time">14:50</span><br><span class="small">宿霧 CEB</span></td>
+      <td>3 小時 45 分</td>
+    </tr>
+    <tr>
+      <td><span class="flight-no">SQ901</span><span class="tag wait">3/30 或 3/31</span><br><span class="small">回程日期待確認</span></td>
+      <td><span class="time">15:40</span><br><span class="small">宿霧 CEB</span></td>
+      <td><span class="time">19:25</span><br><span class="small">新加坡 SIN</span></td>
+      <td>3 小時 40 分</td>
+    </tr>
+  </table>
+  <div class="note">🗓️ <b>備用組行程備註：</b>若新加坡組選 3/31 的 SQ901 回程，3/30 晚上住宿與行程另計，比大家多留一晚。馬來西亞組、新加坡組的訂位代碼與票價在信箱裡沒找到，待補。</div>
+</section>
 </div>
 
 <footer>
-  宿霧・薄荷島潛水團｜2027-03-25 → 03-30｜資料更新：2026-12-14<br>
+  宿霧・薄荷島潛水團｜2027-03-25 → 03-30｜資料更新：2026-12-14（改版：以台灣組為主，馬來西亞／新加坡組移至下方備用區）<br>
   台灣組航班與票價已核實（星宇航空訂位完成信與電子機票收據，2026-11-07；訂位代號 D2AW96，TWD 8,441）；<br>
   潛水團大架構來自 Google 行事曆「薄荷島潛水旅行」（2026-10-19）；船班、入境、天氣與換錢為 2026 年 12 月公開資料整理，出發前請再確認最新規定與班表。<br>
   <a href="https://omarchiu.github.io/travel/phuket-similan-2026/">普吉島・絲米蘭潛水團</a> ｜ <a href="https://omarchiu.github.io/travel/osaka2027/">2027 大阪旅遊手冊</a>
