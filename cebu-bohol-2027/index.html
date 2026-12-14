@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宿霧・薄荷島潛水團｜2027-03-25 → 03-30｜歐馬的行程</title>
+<style>
+  :root{--sea:#0b6b7a;--deep:#083b4d;--sand:#fdf6e9;--coral:#ff7a59;--gold:#e8a33d;--ink:#22333a;--muted:#5b7280;--card:#ffffff;--line:#dfe9ec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;background:#eef6f7;color:var(--ink);line-height:1.75}
+  .hero{background:linear-gradient(160deg,#083b4d 0%,#0b6b7a 55%,#1295a8 100%);color:#fff;padding:56px 20px 44px;text-align:center}
+  .hero .kicker{letter-spacing:.35em;font-size:13px;opacity:.85}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.3;margin:14px 0 8px}
+  .hero p{opacity:.92;font-size:17px}
+  .countdown{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .countdown div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 18px;min-width:86px}
+  .countdown b{display:block;font-size:30px;line-height:1.1}
+  .countdown span{font-size:12px;opacity:.85}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-top:22px;box-shadow:0 2px 10px rgba(8,59,77,.06)}
+  h2{font-size:22px;color:var(--deep);border-left:6px solid var(--coral);padding-left:12px;margin-bottom:14px}
+  h3{font-size:17px;color:var(--sea);margin:18px 0 6px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .tag.ok{background:#e2f5e9;color:#1c7a3d}
+  .tag.wait{background:#fff3d6;color:#8a6100}
+  .tag.new{background:#ffe3da;color:#b23a1d}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  th{background:#f2f8f9;color:var(--deep);white-space:nowrap}
+  .flight-no{font-weight:800;color:var(--deep);font-size:17px;white-space:nowrap}
+  .time{font-weight:800;font-size:19px;color:var(--deep);white-space:nowrap}
+  .small{font-size:13px;color:var(--muted)}
+  .day{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .day:last-child{border-bottom:none}
+  .date{flex:0 0 92px;text-align:center}
+  .date b{display:block;font-size:20px;color:var(--deep);line-height:1.2}
+  .date span{font-size:12px;color:var(--muted)}
+  ul,ol{padding-left:22px}
+  li{margin:5px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .box{background:#f2f8f9;border-radius:12px;padding:16px}
+  .box b{color:var(--deep)}
+  .check{list-style:none;padding-left:0}
+  .check li::before{content:"☐ ";color:var(--sea);font-weight:800}
+  .note{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
+  .warn{background:#fff0ec;border:1px solid #f2b8a6;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
+  footer{font-size:13px;color:var(--muted);text-align:center;padding:26px 18px 40px}
+  a{color:var(--sea)}
+  @media(max-width:560px){.date{flex-basis:76px}.time{font-size:17px}section{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kicker">CEBU × BOHOL</div>
+  <h1>🤿 宿霧・薄荷島潛水團</h1>
+  <p>2027 年 3 月 25 日（四）出發 → 3 月 30 日（二）回台灣<br>6 天 5 夜・潛水 4 天 12 潛・台灣＋馬來西亞＋新加坡三組會合</p>
+  <div class="countdown" id="countdown">
+    <div><b id="cd-d">–</b><span>天後出發</span></div>
+    <div><b>3/25</b><span>週四 06:55 起飛</span></div>
+    <div><b>3/30</b><span>週二 22:55 抵台</span></div>
+    <div><b>12 潛</b><span>4 天潛水</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2>✈️ 航班 <span class="tag ok">機票已買好</span></h2>
+  <p>三組人馬從三個城市出發，都飛宿霧麥克坦機場（CEB）。<b>台灣、菲律賓、馬來西亞、新加坡都是 UTC+8，沒有時差</b>，下面時間都是當地時間，飛行時間與起降時間已對過、對得上。</p>
+  <div class="warn">⏰ <b>集合時間差，請先記好：</b>馬來西亞組與新加坡組 <b>3/24（週三）就先到宿霧</b>（分別 13:55、14:50 抵達），台灣組 <b>3/25（週四）09:50</b> 才到，晚了將近一天。回程 3/30（週二）三組起飛時間也差很多：馬來西亞組 14:30、新加坡組 15:40（或 3/31）、台灣組 20:05。3/24 晚上馬來西亞／新加坡組住哪、3/30 白天怎麼分開走，都還待確認（見文末待確認區）。</div>
+
+  <h3>🇹🇼 台灣組｜星宇航空 STARLUX <span class="tag ok">已確認・訂位代號 D2AW96</span></h3>
+  <p>2026 年 11 月 7 日訂位，旅客 MR JUI HSING CHIU，經濟艙，Airbus A321neo。信用卡支付 <b>TWD 8,441</b>（Apple Pay）。桃園 T2 → 宿霧 T2，去程與回程皆直飛。起飛前 48 小時開放網路報到。</p>
+  <table>
+    <tr><th>航班</th><th>起飛</th><th>抵達</th><th>飛行時間</th></tr>
+    <tr>
+      <td><span class="flight-no">JX781</span><br><span class="small">3/25（週四）・直飛</span></td>
+      <td><span class="time">06:55</span><br><span class="small">台北 TPE T2</span></td>
+      <td><span class="time">09:50</span><br><span class="small">宿霧 CEB T2</span></td>
+      <td>2 小時 55 分</td>
+    </tr>
+    <tr>
+      <td><span class="flight-no">JX784</span><br><span class="small">3/30（週二）・直飛</span></td>
+      <td><span class="time">20:05</span><br><span class="small">宿霧 CEB T2</span></td>
+      <td><span class="time">22:55</span><br><span class="small">台北 TPE T2</span></td>
+      <td>2 小時 50 分</td>
+    </tr>
+  </table>
+  <p class="small">去程建議 3/25 早上 04:55 前到桃園機場（起飛前 2 小時）。資料來源：星宇航空訂位完成信與電子機票收據（2026-11-07）。</p>
+
+  <h3>🇲🇾 馬來西亞組｜Firefly 螢火蟲航空 <span class="tag wait">訂位代號／票價待確認</span></h3>
+  <p>航班時間由歐馬提供，訂位代號與票價在信箱裡沒找到，請補上。</p>
+  <table>
+    <tr><th>航班</th><th>起飛</th><th>抵達</th><th>飛行時間</th></tr>
+    <tr>
+      <td><span class="flight-no">FY3692</span><br><span class="small">3/24（週三）</span></td>
+      <td><span class="time">09:50</span><br><span class="small">吉隆坡 KUL</span></td>
+      <td><span class="time">13:55</span><br><span class="small">宿霧 CEB</span></td>
+      <td>4 小時 05 分</td>
+    </tr>
+    <tr>
+      <td><span class="flight-no">FY3693</span><br><span class="small">3/30（週二）</span></td>
+      <td><span class="time">14:30</span><br><span class="small">宿霧 CEB</span></td>
+      <td><span class="time">18:10</span><br><span class="small">吉隆坡 KUL</span></td>
+      <td>3 小時 40 分</td>
+    </tr>
+  </table>
+
+  <h3>🇸🇬 新加坡組｜Singapore Airlines 新加坡航空 <span class="tag wait">訂位代號／票價待確認・回程日期未定</span></h3>
+  <p>航班時間由歐馬提供，訂位代號與票價在信箱裡沒找到，請補上。</p>
+  <div class="warn">❓ <b>回程日期待確認：3/30 或 3/31，兩個選項都是同一班 SQ901（15:40 → 19:25）。</b>這頁不擅自選一個，等歐馬確認後再更新。如果是 3/31 回，就比大家多留一晚，住宿與 3/30 晚上的安排也要另外確認。</div>
+  <table>
+    <tr><th>航班</th><th>起飛</th><th>抵達</th><th>飛行時間</th></tr>
+    <tr>
+      <td><span class="flight-no">SQ900</span><br><span class="small">3/24（週三）</span></td>
+      <td><span class="time">11:05</span><br><span class="small">新加坡 SIN</span></td>
+      <td><span class="time">14:50</span><br><span class="small">宿霧 CEB</span></td>
+      <td>3 小時 45 分</td>
+    </tr>
+    <tr>
+      <td><span class="flight-no">SQ901</span><span class="tag wait">3/30 或 3/31</span><br><span class="small">回程日期待確認</span></td>
+      <td><span class="time">15:40</span><br><span class="small">宿霧 CEB</span></td>
+      <td><span class="time">19:25</span><br><span class="small">新加坡 SIN</span></td>
+      <td>3 小時 40 分</td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>🗓️ 每日行程 <span class="tag wait">潛水細節待確認</span></h2>
+  <p>大架構來自歐馬行事曆上的「薄荷島潛水旅行」（2026-10-19 建立）：<b>6 天 5 夜，潛 4 天、共 12 潛</b>，也可以少一天或多一天去看眼鏡猴。每天的潛點、集合時間、船班，都還沒拿到潛水團的通知，拿到後補進來。</p>
+  <div class="day"><div class="date"><b>3/24</b><span>週三</span></div><div><b>馬來西亞組、新加坡組先到宿霧</b><br>FY3692 13:55、SQ900 14:50 抵達宿霧。當晚住宿待確認（宿霧市區？還是直接去薄荷島？）。台灣組還在台灣，明天早上才飛。</div></div>
+  <div class="day"><div class="date"><b>3/25</b><span>週四</span></div><div><b>台灣組抵達・三組會合日</b><br>JX781 09:50 抵達宿霧。會合後前往薄荷島（見下方交通）。宿霧機場到碼頭約 40 分鐘車程，市區容易塞車，要預留時間。台灣組當天趕得上 10:40 或 11:40 的船班嗎？要看入境與車程，待確認。</div></div>
+  <div class="day"><div class="date"><b>3/26</b><span>週五</span></div><div><b>潛水 Day 1</b><span class="tag wait">待確認</span><br>潛點、集合時間地點、船家，等潛水團通知。</div></div>
+  <div class="day"><div class="date"><b>3/27</b><span>週六</span></div><div><b>潛水 Day 2</b><span class="tag wait">待確認</span><br>Balicasag 巴里卡薩島是重點，名額有限要提早預約（見潛水區）。</div></div>
+  <div class="day"><div class="date"><b>3/28</b><span>週日</span></div><div><b>潛水 Day 3</b><span class="tag wait">待確認</span></div></div>
+  <div class="day"><div class="date"><b>3/29</b><span>週一</span></div><div><b>潛水 Day 4（12 潛的最後一天）／眼鏡猴陸上行程</b><span class="tag wait">待確認</span><br>行事曆寫「或是少一天或是多一天去看眼鏡猴」——第 4 天潛水、還是改去看眼鏡猴與巧克力山，要跟團員確認。</div></div>
+  <div class="day"><div class="date"><b>3/30</b><span>週二</span></div><div><b>回程日・三組分開回家</b><br>⚠️ <b>當天要從薄荷島搭船回宿霧趕飛機，船班要算好：</b>塔比拉蘭回宿霧的 OceanJet 末班船是 17:40，約 2 小時航程，趕不上任何一班回程飛機（馬來西亞組 14:30、新加坡組 15:40、台灣組 20:05）。回程當天務必搭早班船回宿霧，建議搭 06:00–10:40 之間的船，留足機場報到時間。實際搭哪班船、幾點從飯店出發，待確認。</div></div>
+  <div class="day"><div class="date"><b>3/31</b><span>週三</span></div><div><b>新加坡組可能多留一天</b><span class="tag wait">待確認</span><br>如果新加坡組選 3/31 的 SQ901 回程，3/30 晚上住宿與行程另計。</div></div>
+</section>
+
+<section>
+  <h2>🤿 潛水 <span class="tag ok">行事曆已有大架構</span></h2>
+  <p>行事曆記載的團費（2026-10-19 寫下，<b>不含交通跟吃飯</b>，是否仍為最新報價待確認）：<b>依不同房型約 22,500 菲律賓披索起或更高，約台幣 11,635 元</b>。潛水店／船名、房型、費用是否已付、包含什麼，信箱與行事曆裡都找不到，待歐馬補充。</p>
+  <div class="grid">
+    <div class="box"><b>📅 3 月是乾季、潛水旺季</b><br>1–5 月乾季，海況最穩、能見度最好。3 月水溫約 27–28°C（全年 26–30°C），能見度 15–30 公尺，建議帶 3mm 防寒衣。</div>
+    <div class="box"><b>🐢 Balicasag 巴里卡薩島</b><br>從邦勞 Alona 海灘搭船約 30–60 分鐘。峭壁、綠蠵龜、玳瑁與成群的傑克魚群（jackfish tornado）最有名。海洋保護區，<b>每天限 150 名潛水員</b>，要提早預約。</div>
+    <div class="box"><b>🐟 Napaling 沙丁魚風暴</b><br>邦勞岸潛就能看到，全年都有的沙丁魚群；還有 Pamilacan 帕米拉坎島，有機會遇到鯨鯊以外的鯊魚與海豚。</div>
+    <div class="box"><b>🏝️ 潛點一覽</b><br>Balicasag：Black Forest、Cathedral、Diver's Heaven、Turtle Point；邦勞沿岸：Doljo、Arco Point。Balicasag 與 Pamilacan 部分潛點水流較強，會放流潛水。</div>
+  </div>
+  <div class="note">🐒 <b>陸上行程備選：</b>眼鏡猴保護區（Tarsier Sanctuary）、巧克力山（Chocolate Hills）、羅伯克河遊船，都在薄荷島本島，適合潛水空檔或多留的那一天。</div>
+</section>
+
+<section>
+  <h2>🚢 宿霧 — 薄荷島交通</h2>
+  <p>薄荷島沒有台灣直飛航班，要先飛宿霧，再搭船過去。最常用的是 <b>OceanJet 快船：宿霧 Pier 1 → 塔比拉蘭（Tagbilaran）</b>，約 2 小時。</p>
+  <ul>
+    <li><b>班次：</b>每天 12 班，05:10–17:40（宿霧出發：05:10、06:00、07:00、08:20、09:20、10:40、11:40、13:00、14:00、15:20、16:20、17:40；回程塔比拉蘭出發也是 06:00–17:40）。11:40 到 13:00 之間沒有船。</li>
+    <li><b>票價（2026-09-21 起）：</b>Tourist／Open Air 艙 ₱960，Business 艙 ₱1,450，含 10% 燃油附加費；官網訂票另加手續費，線上含費用約 ₱1,280 起。Tourist 艙含 10 公斤行李，Business 艙含 20 公斤。碼頭稅另計（宿霧約 ₱25、薄荷島約 ₱30，現金）。</li>
+    <li><b>機場到碼頭：</b>宿霧麥克坦機場到 Pier 1 約 40 分鐘車程，市區容易塞車，多抓預留時間；Grab 叫車約 ₱300–600。</li>
+    <li><b>塔比拉蘭到邦勞：</b>下船後搭車約 30–40 分鐘到 Alona 海灘一帶的飯店／潛水店。</li>
+    <li><b>備案：</b>Lite Ferries 慢船約 4 小時（每晚 22:00 另有班次）；也可以考慮飛薄荷島邦勞機場（TAG），但台灣沒有直飛，要經馬尼拉轉機。</li>
+  </ul>
+  <p class="small">船班與票價為 2026 年 12 月查到的資料，出發前請再確認當天班表；海象不好時快船可能停開。</p>
+</section>
+
+<section>
+  <h2>🌤️ 3 月天氣</h2>
+  <div class="grid">
+    <div class="box"><b>氣溫</b><br>白天約 29–32°C，晚上約 23–26°C，熱、濕、陽光強，防曬要做好。</div>
+    <div class="box"><b>海水</b><br>約 27–28°C，3 月是一年中能見度最好的月份之一，降雨少、海面平靜。</div>
+    <div class="box"><b>降雨</b><br>3 月是乾季，降雨天數少；但熱帶海島午後陣雨仍有可能，潛水行程以船家當天判斷為準。</div>
+    <div class="box"><b>穿著</b><br>短袖＋短褲即可；潛水帶 3mm 防寒衣，怕冷可加背心；晚上或冷氣房帶一件薄外套。</div>
+  </div>
+</section>
+
+<section>
+  <h2>🛂 入境菲律賓</h2>
+  <div class="grid">
+    <div class="box"><b>台灣護照免簽 14 天</b><br>2025-07-01 起試辦，<b>已延長至 2027-06-30</b>，限觀光、不能延期、不能在當地改辦其他簽證。這趟 6 天，綽綽有餘。</div>
+    <div class="box"><b>eTravel 電子入境登記</b><br>所有入境旅客都要填，<b>抵達前 72 小時內</b>到官方網站免費填寫：<a href="https://etravel.gov.ph">etravel.gov.ph</a>，或用 eGovPH App。官方完全免費，收費的都是假網站。</div>
+    <div class="box"><b>護照效期 6 個月以上</b><br>以「預定停留期結束後」還有 6 個月為準，出發前先檢查；另備妥回程機票、住宿證明與財力證明，移民官可能抽查。</div>
+    <div class="box"><b>非台灣護照的團員請注意</b><br>馬來西亞組、新加坡組團員的入境規定依各自護照而定，請自行確認免簽天數與 eTravel 規定，不要直接套用台灣護照的條件。</div>
+  </div>
+  <p class="small">入境規定可能變動，出發前兩週請再確認外交部領事事務局與 MECO 的最新公告。</p>
+</section>
+
+<section>
+  <h2>💱 換錢攻略 <span class="tag wait">匯率會變動，出發前重查</span></h2>
+  <p>貨幣是<b>菲律賓披索（PHP）</b>。飯店、百貨與連鎖餐廳多半可刷卡，但跳島船資、潛水相關費用、嘟嘟車、夜市小吃幾乎只收現金。</p>
+  <ul>
+    <li><b>台灣先換少量披索應急</b>：夠付機場到碼頭的車錢和第一餐就好。台銀披索現金牌價 2026-11-27 約 NT$1,000 換 ₱1,713，但買賣價差約 23%，換多了賣回很虧。</li>
+    <li><b>其餘帶美金 100 元大鈔</b>，到宿霧市區（Ayala Center／SM Mall 一帶）換匯所換披索，匯率比機場好；機場只換應急的小筆金額。</li>
+    <li><b>不要帶台幣去當地換</b>：台幣在菲律賓是冷門貨幣，很多店不收、匯率也差。</li>
+    <li><b>ATM 提款</b>：外國卡在菲律賓 ATM 提款常收固定手續費（例如 BDO 每筆 ₱250），一次領多一點比較划算；台灣發卡銀行可能另收海外提款費，出發前先確認額度與功能已開啟。</li>
+    <li><b>現金上限</b>：入境披索現鈔每人上限 ₱50,000，超過要先取得菲律賓央行書面授權；外幣超過等值 US$10,000 要申報。</li>
+    <li><b>小費</b>：潛導、船夫、包車司機、按摩師服務好時，可給 ₱100–300 表示感謝。</li>
+  </ul>
+  <p class="small">上面匯率是 2026-11-27 的牌價參考，出發前請重查最新牌價。潛水團費約 ₱22,500 起（見潛水區）不含交通與吃飯，現金要另外準備。</p>
+</section>
+
+<section>
+  <h2>✅ 出發前待辦</h2>
+  <ul class="check">
+    <li>檢查護照效期（停留期結束後還要 6 個月以上）</li>
+    <li>出發前 72 小時內填好 eTravel，QR Code 截圖存手機</li>
+    <li>台灣組：3/25 起飛前 48 小時星宇網路報到（JX781 06:55 起飛，建議 04:55 前到桃園機場）</li>
+    <li>確認新加坡組回程是 3/30 還是 3/31（SQ901）</li>
+    <li>確認潛水團：潛水店／船名、每天集合時間地點、房型與團費、是否已付</li>
+    <li>確認住宿：3/24 馬來西亞／新加坡組住哪、3/25–3/29 薄荷島住哪、3/30 晚上（新加坡組若多留一天）住哪</li>
+    <li>訂好宿霧 ↔ 塔比拉蘭的 OceanJet 船票（去程與 3/30 回程早班船）</li>
+    <li>換好少量披索應急＋美金大鈔；確認信用卡海外交易與 ATM 提款功能</li>
+    <li>潛水證、潛水日誌、3mm 防寒衣、面鏡／呼吸管、潛水電腦錶（若自備）</li>
+    <li>投保旅遊平安險＋潛水險；準備防曬、暈船藥、常備藥</li>
+    <li>確認三組團員名單與人數、聯絡方式、集合地點</li>
+  </ul>
+</section>
+
+<section>
+  <h2>❓ 待確認區</h2>
+  <p>以下在 Gmail 與 Google 行事曆裡都找不到，等歐馬補充後更新：</p>
+  <ol>
+    <li><b>新加坡組回程日期：3/30 或 3/31（SQ901，15:40 → 19:25）</b>——兩個選項時間相同，只差日期。</li>
+    <li><b>馬來西亞組、新加坡組的訂位代碼與票價</b>——信箱裡沒有 Firefly／新航的確認信。</li>
+    <li><b>團員人數與名單</b>——三組各有幾人、都是誰，目前只有歐馬一人（台灣組星宇機票）的資料。</li>
+    <li><b>潛水團細節</b>——潛水店／船名、每天集合時間地點、12 潛的潛點安排、房型；行事曆的團費（約 ₱22,500 起，約 NT$11,635，不含交通與吃飯）是否仍為最新報價、是否已付。</li>
+    <li><b>住宿</b>——3/24 馬來西亞／新加坡組在宿霧住哪；3/25–3/29 薄荷島住哪間飯店／度假村；新加坡組若 3/31 回，3/30 晚上住哪。</li>
+    <li><b>3/30 回程當天的船班</b>——從薄荷島搭幾點的船回宿霧，才能趕上各自的飛機（馬來西亞組 14:30、新加坡組 15:40、台灣組 20:05）。</li>
+    <li><b>3/25 台灣組抵達後的銜接</b>——09:50 落地後趕 10:40 或 11:40 的船，還是先在宿霧停留、隔天再過去。</li>
+    <li><b>眼鏡猴行程</b>——3/29 潛水還是改去看眼鏡猴、巧克力山，少一天或多一天怎麼排。</li>
+  </ol>
+  <div class="note">💬 歐馬把潛水團的通知、飯店確認信或團員名單傳給小馬哥，我就幫你補進網頁。</div>
+</section>
+
+</div>
+
+<footer>
+  宿霧・薄荷島潛水團｜2027-03-25 → 03-30｜資料更新：2026-12-14<br>
+  台灣組航班與票價已核實（星宇航空訂位完成信與電子機票收據，2026-11-07；訂位代號 D2AW96，TWD 8,441）；<br>
+  潛水團大架構來自 Google 行事曆「薄荷島潛水旅行」（2026-10-19）；船班、入境、天氣與換錢為 2026 年 12 月公開資料整理，出發前請再確認最新規定與班表。<br>
+  <a href="https://omarchiu.github.io/travel/phuket-similan-2026/">普吉島・絲米蘭潛水團</a> ｜ <a href="https://omarchiu.github.io/travel/osaka2027/">2027 大阪旅遊手冊</a>
+</footer>
+
+<script>
+(function(){
+  var dep = new Date(2027, 2, 25, 6, 55, 0);
+  var now = new Date();
+  var days = Math.ceil((dep - now) / 86400000);
+  document.getElementById('cd-d').textContent = days > 0 ? days : 0;
+})();
+</script>
+</body>
+</html>
