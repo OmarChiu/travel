@@ -88,7 +88,7 @@ h2{font-size:30px;line-height:1.1;margin:0 0 18px;font-weight:900;text-wrap:bala
     <div class="pgrid">
      <div><span>去程</span><strong>4/17 六</strong></div>
      <div><span>回程</span><strong>4/25 日</strong></div>
-     <div><span>住宿</span><strong>東橫INN</strong></div>
+     <div><span>住宿</span><strong>Kelvin 民宿</strong></div>
     </div>
    </div>
    <div class="stub"><div class="n">2</div><small>位旅客<br>9 天 8 夜</small></div>
@@ -184,14 +184,14 @@ th{font-size:14px;color:var(--mute);font-weight:500}
  <div class="wrap">
   <h2>住宿</h2>
   <div class="box">
-   <h3>東橫INN（大阪）・6～7 晚</h3>
+   <h3>Kelvin 民宿（朋友家）・主要計劃 8 晚</h3>
    <table class="kv">
     <thead><tr><th>項目</th><th>內容</th></tr></thead>
     <tbody>
-     <tr><td>分店</td><td><span class="blank">待定</span>：建議選難波或梅田一帶，靠地鐵站、到機場和有馬溫泉巴士都方便</td></tr>
-     <tr><td>日期</td><td>4/24～4/27、4/28～5/1（4/27 住溫泉旅館）；5/1 晚上 4 人續住一晚到 5/2</td></tr>
-     <tr><td>房型</td><td>雙床房 ×3（六人兩兩一間）；5/1 那晚改為 ×2</td></tr>
-     <tr><td>特點</td><td>含免費早餐；入住通常 16:00、退房 10:00，可寄放行李</td></tr>
+     <tr><td>地點</td><td>大阪市平野區喜連瓜破，地下鐵谷町線南邊（喜連瓜破站一帶）</td></tr>
+     <tr><td>日期</td><td>4/17（六）～ 4/25（日），共 8 晚；有馬溫泉那晚（4/19 或 4/20，待定）改住溫泉旅館</td></tr>
+     <tr><td>人數</td><td>2 人</td></tr>
+     <tr><td>備註</td><td>朋友 Kelvin 家借住；詳細地址、入住與退房方式<span class="blank">待確認</span></td></tr>
     </tbody>
    </table>
   </div>
@@ -207,7 +207,7 @@ th{font-size:14px;color:var(--mute);font-weight:500}
     </tbody>
    </table>
   </div>
-  <p class="note">住溫泉那晚，東橫INN 可以退房、大件行李寄放，只帶一晚的隨身物品。</p>
+  <p class="note">住溫泉那晚，大件行李可以先放 Kelvin 家，只帶一晚的隨身物品。</p>
  </div>
 </section>
 
@@ -354,7 +354,7 @@ const onsen=[
 document.getElementById('onsenList').innerHTML=onsen.map(o=>`<li class="on"><div class="rk">${o[0]}<small>名</small></div><h3>${o[1]}<span>${o[2]}</span></h3><div class="tags">${o[3].map(t=>{const[c,l]=t.split('|');return `<span class="tag ${c}">${l}</span>`}).join('')}</div><p>${o[4]}</p><div class="go">最方便從 <b>${o[5]}</b> 出發：${o[6]}</div></li>`).join('');
 
 document.querySelectorAll('table.stack').forEach(t=>{const hd=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{if(!c.dataset.l)c.dataset.l=hd[i]||''}))});
-const items=["訂來回機票：主要計劃 4/17–4/25（華航 CI156／CI153 為主）","訂東橫INN 6 晚 ×3 間，5/1 加 1 晚 ×2 間","訂有馬溫泉旅館 1 晚","確認北ロイヤル三溫暖店名、地址、營業時間","護照效期檢查","買旅遊保險","填 Visit Japan Web","iPhone 錢包加入 ICOCA","買 eSIM／分享器","換日幣","準備常用藥","日本退稅：購物時出示護照、登記退款信用卡；回程在關西機場「先辦退稅、再託運行李」"];
+const items=["訂來回機票：主要計劃 4/17–4/25（華航 CI156／CI153 為主）","確認 Kelvin 民宿入住方式（4/17–4/25，喜連瓜破）","訂有馬溫泉旅館 1 晚","確認北ロイヤル三溫暖店名、地址、營業時間","護照效期檢查","買旅遊保險","填 Visit Japan Web","iPhone 錢包加入 ICOCA","買 eSIM／分享器","換日幣","準備常用藥","日本退稅：購物時出示護照、登記退款信用卡；回程在關西機場「先辦退稅、再託運行李」"];
 const KEY='osaka2027-check';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const ul=document.getElementById('ckList'),prog=document.getElementById('prog');
 ul.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="c${i}" ${st['c'+i]?'checked':''}><span>${t}</span></label></li>`).join('');
