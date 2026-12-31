@@ -40,7 +40,15 @@
   .check li::before{content:"☐ ";color:var(--sakura);font-weight:800}
   .note{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
   .warn{background:#fff0ec;border:1px solid #f2b8a6;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
-  .city{background:#fdeef2;border:1px solid #f1c6d4}
+  .navbtns{margin-top:22px}
+  .navbtns a{display:inline-block;background:#fff;color:var(--deep);font-weight:700;border-radius:999px;padding:8px 22px;text-decoration:none;margin:0 6px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  table.cost{width:100%;border-collapse:collapse;font-size:15px}
+  table.cost th,table.cost td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
+  table.cost th{color:var(--deep)}
+  .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+  .pill.paid{background:#e2f5e9;color:#1c7a3d}
+  .pill.unpaid{background:#fff3d6;color:#8a6100}
+  .pill.todo{background:#f0eef2;color:#5b4a58}
   .city h2{color:var(--deep);border-left-color:var(--green)}
   footer{font-size:13px;color:var(--muted);text-align:center;padding:26px 18px 40px}
   a{color:var(--sakura)}
@@ -58,36 +66,54 @@
     <div><b>4/12</b><span>週一 移往大阪</span></div>
     <div><b>4/19</b><span>週一 回台灣</span></div>
   </div>
+  <div class="navbtns">
+    <a href="#expenses">💰 總花費</a>
+    <a href="#flights">✈️ 機票</a>
+    <a href="#stay">🏠 住宿</a>
+  </div>
 </div>
 
 <div class="wrap">
 
-<section>
-  <h2>✈️ 機票 <span class="tag wait">已查到哩程位子・還沒選、還沒訂</span></h2>
-  <p>長榮哩程酬賓機票（2026-12-18 查到，4/7 也有哩程位子）：去程 <b>4/7 台北松山 → 東京羽田</b>、回程 <b>4/19 大阪關西 → 台北桃園</b>，開口行程，1 位成人、經濟艙，<b>來回共需 35,000 哩</b>。位子都有，還沒選班次、還沒訂位、還沒開票、還沒付錢。</p>
-  <h3>去程 4/7（三）台北松山（TSA）→ 東京羽田（HND），直飛</h3>
+<section id="flights">
+  <h2>✈️ 機票 <span class="tag ok">已開票・兩段都確認</span></h2>
+  <p>長榮哩程酬賓機票，<b>2026-12-31 已開票</b>：開口行程，1 位成人、經濟艙，<b>來回共扣 35,000 哩</b>，稅金與手續費 <b>TWD 5,339 已付</b>。</p>
+  <h3>去程 4/7（三）台北桃園（TPE）→ 東京成田（NRT）</h3>
   <ul>
-    <li><b>BR192</b> 07:20 出發 → 11:30 抵達，波音 787-10</li>
-    <li><b>BR190</b> 16:20 出發 → 20:20 抵達，波音 787-10</li>
+    <li><b>BR184</b> 07:55 出發 → 12:25 抵達，波音 787-10，機位確認</li>
   </ul>
+  <p class="small">原訂松山 → 羽田 BR192（07:20）當天變候補，4/6、4/7 兩天早班皆候補，只有 BR190 下午班有位，改走桃園 → 成田；桃園 → 羽田當天無班次，長榮羽田線只從松山走。</p>
   <h3>回程 4/19（一）大阪關西（KIX）→ 台北桃園（TPE）</h3>
   <ul>
-    <li><b>BR177</b> 11:10 出發 → 13:05 抵達，波音 787-10</li>
-    <li><b>BR131</b> 13:10 出發 → 15:05 抵達，波音 787-10</li>
-    <li><b>BR129</b> 18:30 出發 → 20:30 抵達，波音 787-10</li>
+    <li><b>BR131</b> 13:10 出發 → 15:05 抵達，波音 787-10，機位確認</li>
   </ul>
-  <p>哩程餘額（2026-12-18 查到）：帳戶有 <b>81,690 哩</b>，夠換這趟 35,000 哩；其中 <b>1,000 哩將於 2026-12-31 到期</b>。稅金／附加費（台幣）還不知道多少——長榮官網要走到填旅客資料、確認那一步才會顯示，那一步會建立訂位，所以先停住沒繼續。</p>
-  <div class="note">🛫 <b>去程出門走法（松山機場）：</b>去程是從<b>台北松山機場</b>直飛羽田，景美家直接搭計程車去松山機場，<b>不用坐機捷</b>。回程是回到桃園機場，出門／回家交通等班次選好再補。</div>
+  <p>哩程帳戶（2026-12-18 查到）：帳戶有 <b>81,690 哩</b>，這趟扣 35,000 哩；其中 1,000 哩原訂 2026-12-31 到期，開票當天已用掉。稅金與手續費明細：燃油附加費 2,150、訂位服務費 1,091、台灣機場服務費 750、日本旅客保安服務費 65、日本旅客服務設施使用費 673、國際觀光旅客稅 610，合計 TWD 5,339。</p>
+  <div class="note">🛫 <b>去程出門走法（桃園機場，07:55 早班機）：</b>機捷直達車首班 05:30 從台北車站發車、約 06:05 才到第一航廈，離起飛只剩不到 2 小時，太趕——<b>建議改搭計程車從景美家直達機場</b>。長榮在桃園是第二航廈，航廈以電子機票為準。</div>
   <p class="small" style="margin-top:10px">提醒：行事曆上還有一筆 4/17（六）08:20 的長榮 BR132 飛大阪，那是之前取消的 6 人大阪團留下的舊行程，已在開票期限（12/18 22:19）過後自動取消，不用理它。</p>
 </section>
 
-<section>
+<section id="stay">
   <h2>🏠 住宿 <span class="tag ok">已定：省錢版民宿</span></h2>
   <div class="grid">
-    <div class="box"><b>東京：上野之家民宿</b><br>4/7–4/11，5 晚。東京都台東区東上野 3-22-1，車站徒步約 5 分鐘，附近有阿美橫町、上野公園，台灣人經營、可用中文溝通。入住 14:00–23:00、退房 10:00；本館沒有電梯，套房在 2–3 樓、雅房在 4–5 樓。2027 房價有調整公告，訂房前再確認最新房價。</div>
+    <div class="box"><b>東京：上野之家民宿</b><br>4/7–4/12，5 晚單人雅房，總價 <b>26,600 日圓</b>（約台幣 5,500 元）。東京都台東区東上野 3-22-1，車站徒步約 5 分鐘，附近有阿美橫町、上野公園，台灣人經營、可用中文溝通。入住 14:00–23:00、退房 10:00；本館沒有電梯，套房在 2–3 樓、雅房在 4–5 樓（要走樓梯）。<br><span class="small">2026-12-31 已回信確認訂房（班機 BR184、4/7 12:25 到成田，預計下午 3 點半左右抵達），等旅館回覆訂金金額／付款方式與雅房取消規定。</span></div>
     <div class="box"><b>大阪：Kelvin 民宿（朋友家）</b><br>4/12–4/18，7 晚。大阪市平野區喜連瓜破，地下鐵谷町線南邊、喜連瓜破站一帶。這次是一個人住，之前是 6 人團的口頭約定，要再跟 Kelvin 確認一次、確認入住方式。</div>
   </div>
-  <p class="small" style="margin-top:10px">兩間都還沒訂房／確認，訂好後補上房型與費用。</p>
+  <p class="small" style="margin-top:10px">上野之家已回信確認訂房，等旅館報訂金；Kelvin 民宿還沒確認，確認後補上費用。</p>
+</section>
+
+<section id="expenses">
+  <h2>💰 總花費 <span class="tag ok">機票已付・其餘陸續記</span></h2>
+  <p>這趟獨旅的費用都記在這裡，付了就標已付，還沒付的標未付／待確認；有新花費隨時補上。</p>
+  <table class="cost">
+    <tr><th>項目</th><th>金額</th><th>狀態</th><th>備註</th></tr>
+    <tr><td><b>機票稅金與手續費</b><br><span class="small">長榮哩程票 BR184＋BR131，開口來回</span></td><td><b>TWD 5,339</b><br><span class="small">另扣哩程 35,000 哩</span></td><td><span class="pill paid">已付</span></td><td>2026-12-31 已開票付清</td></tr>
+    <tr><td><b>東京住宿：上野之家</b><br><span class="small">4/7–4/12，5 晚單人雅房</span></td><td><b>26,600 日圓</b><br><span class="small">約台幣 5,500 元</span></td><td><span class="pill unpaid">未付</span></td><td>2026-12-31 已回信確認訂房，等旅館報訂金金額／付款方式</td></tr>
+    <tr><td><b>新幹線：東京 → 新大阪</b><br><span class="small">4/12 移動日，のぞみ指定席</span></td><td><b>約 15,230 日圓</b><br><span class="small">EX 早特 21：12,980 日圓</span></td><td><span class="pill unpaid">未買</span></td><td>票 3/12 開賣；早特 21 須 3/22 前訂，省 1,740 日圓</td></tr>
+    <tr><td><b>大阪住宿：Kelvin 民宿</b><br><span class="small">4/12–4/18，7 晚</span></td><td><b>待確認</b></td><td><span class="pill todo">待確認</span></td><td>要再跟 Kelvin 確認一次入住與費用</td></tr>
+    <tr><td><b>其他</b><br><span class="small">餐飲、市內交通、門票、三溫暖、伴手禮等</span></td><td><b>待補</b></td><td><span class="pill todo">待補</span></td><td>出發後陸續記</td></tr>
+  </table>
+  <p style="margin-top:14px"><b>目前小計：已付 TWD 5,339（＋35,000 哩）；待付預估約 41,830 日圓</b>（上野之家 26,600＋新幹線約 15,230，Kelvin 民宿與其他未計）。</p>
+  <p class="small">訂位代號、電子機票號碼等個人訂票資訊不放公開網頁，記在阿福管家那邊就好。</p>
 </section>
 
 <section>
@@ -105,7 +131,7 @@
 <section class="city">
   <h2>🗓️ 東京 4/7（三）– 4/11（日）｜5 天</h2>
   <p>賞櫻都在平日，週末下午留給三溫暖考察。</p>
-  <div class="day"><div class="date"><b>4/7</b><span>週三</span></div><div><b>抵達東京羽田（出發日）</b><br>長榮哩程票去程有 BR192（07:20–11:30）或 BR190（16:20–20:20）可選，還沒選。從松山機場直飛羽田，景美家直接搭計程車去松山機場。先到上野之家安頓。<br><b>晚上 19:00–24:00：雙六 Sugoroku 六尺活動「六尺 VS ケツワレ」</b>（GMPD 短髮限定），台東區東上野 4-17-3 2F，離上野之家走路幾分鐘。喝到飽 ¥3,500（健身房會員）／¥4,000（非會員），啤酒每人限 1 杯，入場截止 22:00，暗場 21:00–22:30。<br><span class="small">⚠️ 4/7 晚上能不能去雙六，看去程選哪班：選 BR192 早上到，來得及；選 BR190 晚上 20:20 才到，就趕不上，改去 4/11（日）下午那場。</span></div></div>
+  <div class="day"><div class="date"><b>4/7</b><span>週三</span></div><div><b>抵達東京成田（出發日）</b><br>長榮 BR184，07:55 桃園出發 → 12:25 成田抵達，機位已確認。成田到上野約 1 小時，預計下午 3 點半左右到上野之家安頓。<br><b>晚上 19:00–24:00：雙六 Sugoroku 六尺活動「六尺 VS ケツワレ」</b>（GMPD 短髮限定），台東區東上野 4-17-3 2F，離上野之家走路幾分鐘。喝到飽 ¥3,500（健身房會員）／¥4,000（非會員），啤酒每人限 1 杯，入場截止 22:00，暗場 21:00–22:30。<br><span class="small">⚠️ 4/7 晚上能不能去雙六：BR184 中午 12:25 到成田，來得及。</span></div></div>
   <div class="day"><div class="date"><b>4/8</b><span>週四</span></div><div><b>新宿御苑（主場）＋上野公園</b><br>上午先去上野公園、谷中、根津慢慢逛，下午到新宿御苑看一葉、鬱金、御衣黃，約 65–70 個品種，4 月上旬到中旬是第二波八重櫻的開始。</div></div>
   <div class="day"><div class="date"><b>4/9</b><span>週五</span></div><div><b>🛍️ Outlet：三井木更津</b><br>約 330 間店、日本店數最多，從東京市區搭高速巴士約 1 小時。千鳥淵＋皇居東御苑可視情況併入其他平日。</div></div>
   <div class="day"><div class="date"><b>4/10</b><span>週六</span></div><div><b>下午：大番上野店</b><br>台東區東上野 3-38-7，JR 上野站步行約 5 分鐘，24 小時，¥2,500–3,000，客層偏 50 代以上。</div></div>
@@ -126,7 +152,7 @@
 
 <section>
   <h2>🗓️ 回程 4/19（一）</h2>
-  <p><b>從大阪回台灣</b>，當天就是移動日，行李、伴手禮前一天先收好。長榮哩程票回程有三班可選，還沒選：BR177（11:10–13:05）、BR131（13:10–15:05）、BR129（18:30–20:30），都是關西 → 桃園。班次選好、訂好後補上出門時間。</p>
+  <p><b>從大阪回台灣</b>，當天就是移動日，行李、伴手禮前一天先收好。長榮 BR131，13:10 關西出發 → 15:05 桃園抵達，機位已確認。回程當天交通等出發前再確認。</p>
 </section>
 
 <section>
@@ -163,8 +189,8 @@
 <section>
   <h2>✅ 出發前待辦</h2>
   <ul class="check">
-    <li>訂機票：長榮哩程票已查到，去程 4/7 松山 → 羽田（BR192 07:20 或 BR190 16:20）、回程 4/19 關西 → 桃園（BR177、BR131 或 BR129），來回共 35,000 哩——班次還沒選，等歐馬決定（選好後補進本頁）</li>
-    <li>訂住宿：東京上野之家 4/7–4/11（5 晚）、大阪 Kelvin 民宿 4/12–4/18（7 晚）——住宿已定，還沒訂房；大阪要再跟 Kelvin 確認一次（之前是 6 人團的口頭約定，這次一個人住）</li>
+    <li>機票已訂好：長榮哩程票 BR184（4/7 桃園 → 成田 07:55–12:25）＋ BR131（4/19 關西 → 桃園 13:10–15:05），2026-12-31 已開票，扣 35,000 哩、稅金 TWD 5,339 已付</li>
+    <li>住宿：東京上野之家 4/7–4/12（5 晚單人雅房，26,600 日圓）2026-12-31 已回信確認訂房，等旅館報訂金；大阪 Kelvin 民宿 4/12–4/18（7 晚）要再跟 Kelvin 確認一次（之前是 6 人團的口頭約定，這次一個人住）</li>
     <li>雙六六尺活動：主場 4/7（三）晚上 19:00–24:00，備選 4/11（日）15:00–19:00（和大番新宿店三溫暖二選一）；出發前看官方 X（@sugorokumaturi）確認活動有沒有變動</li>
     <li>等造幣局 2027 開放日期公布，立刻事先預約（4/13–4/15 留彈性）</li>
     <li>2027 年 1 月日本氣象協會正式櫻花預報出來，再對一次時間</li>
@@ -178,8 +204,8 @@
 <section>
   <h2>❓ 待確認區</h2>
   <ol>
-    <li><b>機票</b>——長榮哩程票已查到（2026-12-18，4/7 也有位子）：去程 4/7 松山 → 羽田 BR192 或 BR190、回程 4/19 關西 → 桃園 BR177、BR131 或 BR129，來回共 35,000 哩，帳戶 81,690 哩夠換；班次還沒選、還沒訂，稅金要到確認步驟才會顯示。</li>
-    <li><b>住宿</b>——已定省錢版：東京上野之家 5 晚（4/7–4/11）、大阪 Kelvin 民宿 7 晚；上野之家還沒訂房（2027 房價有調整，要再確認），Kelvin 那邊要再確認一次入住方式。</li>
+    <li><b>機票</b>——已開票（2026-12-31）：去程 BR184 4/7 桃園 → 成田 07:55–12:25、回程 BR131 4/19 關西 → 桃園 13:10–15:05，扣 35,000 哩、稅金 TWD 5,339 已付。</li>
+    <li><b>住宿</b>——東京上野之家 5 晚（4/7–4/12）26,600 日圓，2026-12-31 已回信確認訂房，等旅館報訂金金額／付款方式與取消規定；大阪 Kelvin 民宿 7 晚要再確認一次入住方式與費用。</li>
     <li><b>造幣局</b>——2027 開放日期未公布、須事先預約，公布後才能定死 4/15 這天。</li>
     <li><b>櫻花預報</b>——2027 年 1 月正式預報出來再對一次，東京和大阪的賞櫻日可能要前後挪。</li>
     <li><b>京都</b>——平安神宮枝垂櫻要不要排進來，等歐馬決定。</li>
@@ -190,7 +216,7 @@
 </div>
 
 <footer>
-  2027 東京・大阪獨旅｜2027-04-07 → 04-19｜草稿版，資料更新：2026-12-18（出發日改為 4/7，行程 13 天；東京 4/7–4/11 共 5 天）<br>
+  2027 東京・大阪獨旅｜2027-04-07 → 04-19｜草稿版，資料更新：2026-12-31（機票已開票 BR184／BR131、去程改桃園 → 成田；新增總花費區）<br>
   櫻花預測：日本氣象協會 2026-12-17 公布（東京滿開 3/27、大阪滿開 3/31）；造幣局 2026 年開放 4/9–4/15；<br>
   三溫暖與 outlet 資料為 2026 年 12 月公開資料整理，出發前請再確認營業時間與票價。<br>
   <a href="https://omarchiu.github.io/travel/osaka2027/">2027 大阪旅遊手冊（已取消，留作參考）</a> ｜ <a href="https://omarchiu.github.io/travel/cebu-bohol-2027/">宿霧・薄荷島潛水團</a> ｜ <a href="https://omarchiu.github.io/travel/phuket-similan-2026/">普吉島・絲米蘭潛水團</a>
